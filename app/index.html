@@ -3321,7 +3321,7 @@ function sendLocalNotification(title,body,key,url){
   var cap=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
   if(cap&&cap.addListener)cap.addListener("localNotificationActionPerformed",function(ev){
     var url=ev&&ev.notification&&ev.notification.extra&&ev.notification.extra.fvtcUrl;
-    if(url){if(!openUpdateDownload())window.open(url,"_blank");}
+    if(url&&url!=="./"){if(!openUpdateDownload())window.open(url,"_blank");}
   });
 })();
 function trafficAlertCheck(){
