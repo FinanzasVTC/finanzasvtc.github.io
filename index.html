@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Finanzas VTC: prueba Premium completa gratis 7 días. Después, pago único de 14,99 € para los 10 primeros y 19,99 € después, IVA incluido. Sin suscripción.">
+<meta name="description" content="Finanzas VTC: tus cuentas de Uber, Bolt, Cabify y transfers, demanda de vuelos y trenes y calendario de eventos. Prueba Premium gratis 7 días; después pago único 14,99 € primeros 10 y 19,99 €, IVA incluido.">
 <link rel="icon" href="data:,">
 <title>Finanzas VTC — Sabe cuánto vas a cobrar de verdad</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -353,6 +353,71 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .dl-row.compact{margin-top:0;max-width:none}
 .final .dl-row{margin-inline:auto}
 @media(max-width:560px){.dl-row{grid-template-columns:1fr;max-width:none}.dl-row .dl-btn{min-height:54px}}
+
+/* ===== Remodelación premium v2 ===== */
+:root{--blue:#7cc4ff;--card:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.018));--stroke:rgba(255,255,255,.11)}
+body{background:radial-gradient(900px 520px at 85% -5%,rgba(46,224,111,.14),transparent 60%),radial-gradient(800px 500px at -10% 22%,rgba(183,140,255,.12),transparent 60%),#050708}
+section{padding:64px 0 84px}
+.eyebrow{padding:7px 13px;border:1px solid rgba(46,224,111,.35);border-radius:999px;background:rgba(46,224,111,.08)}
+.eyebrow::before{display:none}
+h2{font-size:clamp(2rem,6.4vw,3.2rem);max-width:16ch}
+.lead{font-size:1.08rem}
+/* Hero */
+.hero{padding:64px 0 96px;background:radial-gradient(640px 420px at 88% -6%,rgba(46,224,111,.26),transparent 62%),radial-gradient(560px 460px at -12% 36%,rgba(183,140,255,.2),transparent 62%),radial-gradient(460px 340px at 55% 112%,rgba(255,154,61,.13),transparent 60%),linear-gradient(180deg,#04060a,#0b0e11 80%)}
+.founder-pill{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid rgba(46,224,111,.4);background:rgba(46,224,111,.1);color:#c9f7d8;font-size:.86rem;font-weight:700}
+h1{font-size:clamp(2.5rem,7.2vw,4.3rem);margin:20px 0 16px}
+h1 .accent{background:linear-gradient(92deg,#2ee06f,#8dffb8 55%,#7cc4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:1.13rem;color:#c3cec7;max-width:54ch}
+.price-now{font-size:2.1rem;color:var(--green);white-space:nowrap}
+.btn{border-radius:16px;font-weight:800;transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:linear-gradient(135deg,#35e878,#14b857);color:#04150a;box-shadow:0 14px 34px rgba(46,224,111,.32)}
+.btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--stroke);color:var(--ink);backdrop-filter:blur(8px)}
+.dl-row .dl-btn{min-height:56px;font-size:1rem}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.trust span{padding:7px 12px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.045);font-size:.84rem;font-weight:700;color:#c9f7d8}
+.plat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.plat-chips span{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;font-weight:800;font-size:.9rem;border:1px solid var(--stroke);background:rgba(255,255,255,.04)}
+.plat-chips i{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
+.pc-uber i{background:#fff}.pc-bolt i{background:#22b877}.pc-cabify i{background:#ab8df7}.pc-trans i{background:#f07d2e}
+.phone{box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1),0 0 90px rgba(46,224,111,.16)}
+.screen{background:linear-gradient(170deg,#141a21,#0b0f14)}
+.liquid-num{color:var(--green);white-space:nowrap}
+.platforms .plat{border-radius:16px;border:1px solid var(--stroke)}
+.platforms .plat:nth-child(1){background:linear-gradient(160deg,#3d3d3d,#0a0a0a)}
+.platforms .plat:nth-child(2){background:linear-gradient(160deg,#1d9e68,#065f3a)}
+.platforms .plat:nth-child(3){background:linear-gradient(160deg,#8b5cf6,#4c1d95)}
+.platforms .plat:nth-child(4){background:linear-gradient(160deg,#e06a1b,#7c2d08)}
+.strip{border-block:1px solid var(--stroke);background:rgba(255,255,255,.03)}
+/* Tarjetas */
+.benefit{background:var(--card);border:1px solid var(--stroke);border-radius:24px}
+.benefit h3{font-size:1.16rem}
+.feat-grid{display:grid;gap:14px;margin-top:36px}
+@media(min-width:860px){.feat-grid{grid-template-columns:1fr 1fr}.feat-wide{grid-column:1/-1}}
+.feat{background:var(--card);border:1px solid var(--stroke);border-radius:24px;padding:24px;position:relative;overflow:hidden}
+.feat::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--fc,var(--green))}
+.feat-head{display:flex;align-items:center;gap:13px;margin-bottom:14px}
+.feat-ico{width:46px;height:46px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--fc,var(--green)) 18%,transparent);color:var(--fc,var(--green))}
+.feat-ico svg{width:24px;height:24px}
+.feat h3{font-size:1.22rem}
+.feat ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.feat li{display:flex;gap:10px;color:#d5ddd8;line-height:1.45}
+.feat li::before{content:"✓";flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.72rem;font-weight:900;background:color-mix(in srgb,var(--fc,var(--green)) 20%,transparent);color:var(--fc,var(--green))}
+.city-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.city-chips span{padding:6px 11px;border-radius:999px;background:rgba(124,196,255,.12);border:1px solid rgba(124,196,255,.3);font-size:.84rem;font-weight:700;white-space:nowrap}
+.city-note{margin-top:10px;color:var(--muted);font-size:.9rem}
+/* Calculadora, pasos, comparativa, planes, FAQ */
+.calc-section .calc-card,.step,.compare>div,.faq details{background:var(--card);border:1px solid var(--stroke);border-radius:24px}
+.step{padding:24px}
+.price-card{background:linear-gradient(165deg,rgba(46,224,111,.1),rgba(255,255,255,.02) 45%);border:1px solid rgba(46,224,111,.4);border-radius:28px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.includes{display:grid;gap:11px}
+@media(min-width:700px){.includes{grid-template-columns:1fr 1fr}}
+.faq details{padding:18px 20px}
+.faq summary{font-weight:800;cursor:pointer}
+.final{background:radial-gradient(640px 380px at 50% 0%,rgba(46,224,111,.2),transparent 65%),#0b0e11}
+.sticky{background:rgba(8,11,14,.82);backdrop-filter:blur(14px);border-top:1px solid var(--stroke)}
+@media(max-width:700px){section{padding:46px 0 60px}.hero{padding:36px 0 60px}h1{font-size:clamp(2.15rem,10vw,2.9rem)}.feat{padding:20px}.dl-row .dl-btn{min-height:56px}}
+[dir="rtl"] .feat li::before{order:0}
 </style>
 </head>
 <body>
@@ -381,6 +446,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <span class="founder-pill">Prueba Premium 7 días gratis · <b>Premium fundador, primeros 10</b></span>
       <h1 data-i18n-html="h1">Sabe cuánto vas a cobrar <span class="accent">de verdad</span> este mes. <span class="dim">Sin Excel.</span></h1>
       <p class="hero-sub" data-i18n-html="heroSub">Finanzas VTC convierte tu facturación de <strong>Uber, Bolt, Cabify y transfers privados</strong> en la cifra que importa: tu comisión, tu líquido a percibir y tu total del mes. En el móvil, en el coche, de un vistazo.</p>
+      <div class="plat-chips" aria-hidden="true"><span class="pc-uber"><i></i>Uber</span><span class="pc-bolt"><i></i>Bolt</span><span class="pc-cabify"><i></i>Cabify</span><span class="pc-trans"><i></i>Transfers</span></div>
       <div class="price-row">
         <span class="price-now">14,99&nbsp;€</span>
         <span class="price-old">19,99&nbsp;€</span>
@@ -463,6 +529,24 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <article class="benefit" style="--i:5"><span class="b-num">06</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4m0 0 4.5 4.5M12 4 7.5 8.5"/><path d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></svg></span><div><h3>Tu Excel entra directo<span class="premium-tag">Premium</span></h3><p>Importa tu hoja de siempre, incluidos los transfers con sus propinas en efectivo, sin revisar semana a semana. Y sin duplicar si vuelves a importar.</p><span class="solo-premium">Solo en Premium</span></div></article>
       <article class="benefit" style="--i:6"><span class="b-num">07</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><div><h3>Capturas automáticas de tus plataformas<span class="premium-tag">Premium</span></h3><p>Sube la captura de Uber, Bolt o Cabify y la app rellena tus cifras sin teclear semana a semana.</p><span class="solo-premium">Solo en Premium</span></div></article>
       <article class="benefit" style="--i:7"><span class="b-num">08</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 21 4l-5.5 16-3.8-6.2L3 11.5Z"/><path d="m11.7 13.8 4.6-4.6"/></svg></span><div><h3>Vuelos y trenes para anticipar la demanda<span class="premium-tag">Premium</span></h3><p>Mira las llegadas al aeropuerto y a la estación por franjas y colócate donde va a hacer falta coche.</p><span class="solo-premium">Solo en Premium</span></div></article>
+    </div>
+  </div>
+</section>
+
+
+<section class="sheet sheet-mid" id="todo">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Todo lo que hace por ti</span>
+      <h2>Una app. Todo tu mes bajo control.</h2>
+      <p class="lead">Esto es lo que llevas dentro, además de tus cuentas claras de siempre.</p>
+    </div>
+    <div class="feat-grid">
+      <article class="feat reveal" style="--fc:#2ee06f"><div class="feat-head"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span><h3>Cuentas claras</h3></div><ul><li>Diario o semanal en un solo calendario, como trabajes tú</li><li>Lavados, promociones, sanción y propinas en la cuenta</li><li>Total del mes: tu sueldo neto más tu comisión</li></ul></article>
+      <article class="feat reveal" style="--fc:#b78cff"><div class="feat-head"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></span><h3>Sin teclear</h3></div><ul><li>Capturas de Uber en 2 fotos, Bolt y Cabify, con revisión editable</li><li>Foto de tu papel y boli, revisada antes de guardar</li><li>Tu Excel entra directo, sin duplicar, y editable después</li></ul></article>
+      <article class="feat reveal" style="--fc:#7cc4ff"><div class="feat-head"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 21 4l-5.5 16-3.8-6.2L3 11.5Z"/><path d="m11.7 13.8 4.6-4.6"/></svg></span><h3>Demanda y calendario</h3></div><ul><li>Vuelos y trenes por franjas, dentro de la app</li><li>«¿Dónde me pongo ahora?» y aviso de oleada alta</li><li>Calendario de festivos, puentes, cruceros y festivales por ciudad</li></ul><div class="city-chips"><span>Alicante-Elche</span><span>Madrid</span><span>Barcelona</span><span>Valencia</span><span>Málaga</span><span>Sevilla</span><span>Palma</span><span>Bilbao</span><span>Zaragoza</span><span>Santiago</span></div><p class="city-note">Palma: vuelos, sin AVE</p></article>
+      <article class="feat reveal" style="--fc:#ff9a3d"><div class="feat-head"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></span><h3>Tu rendimiento</h3></div><ul><li>Media por día trabajado y tus euros por kilómetro</li><li>Récords: mejor día, semana, mes y año</li><li>Cuánto te falta para el objetivo y resumen semanal</li></ul></article>
+      <article class="feat reveal" style="--fc:#2ee06f"><div class="feat-head"><span class="feat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Tus datos, a tu manera</h3></div><ul><li>Copia de seguridad exportable, datos solo en tu móvil</li><li>Al pagar tras la prueba, tus datos se quedan como están</li><li>9 idiomas, claro u oscuro, temas y aviso de actualización</li></ul></article>
     </div>
   </div>
 </section>
@@ -569,7 +653,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
           <li><span class="mark">✓</span><span>Tus euros por kilómetro</span></li>
           <li><span class="mark">✓</span><span>Vuelos y trenes: demanda por franjas</span></li>
           <li><span class="mark">✓</span><span>Temas y modo claro / oscuro</span></li>
-          <li><span class="mark">✓</span><span>Datos guardados solo en tu móvil</span></li>
+          <li><span class="mark">✓</span><span>Datos guardados solo en tu móvil</span></li><li><span class="mark">✓</span><span>Diario o semanal en un solo calendario, como trabajes tú</span></li><li><span class="mark">✓</span><span>Demanda y calendario de eventos por ciudad</span></li><li><span class="mark">✓</span><span>Récords, resumen semanal y cuánto falta para tu objetivo</span></li><li><span class="mark">✓</span><span>Copia de seguridad y 9 idiomas</span></li>
         </ul>
         <div class="dl-row compact"><a class="btn btn-primary dl-btn" href="https://github.com/anthony17lpez/finanzas-vtc-descargas/releases/download/v1.0/finanzas-vtc.apk" data-dl="android" rel="noopener"><svg class="dl-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00a0ff" d="M3.6 2.3v19.4L14.5 12z"/><path fill="#00f076" d="M3.6 2.3 17.8 9.1 14.5 12z"/><path fill="#ffce00" d="m17.8 9.1 3 1.7c.9.5.9 1.9 0 2.4l-3 1.7L14.5 12z"/><path fill="#ff3a44" d="M3.6 21.7 14.5 12l3.3 2.9z"/></svg><span>Descargar para Android</span></a><a class="btn btn-ghost dl-btn" href="app/" data-dl="ios" rel="noopener"><svg class="dl-ico dl-ico-apple" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.03 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701z"/></svg><span>Instalar en iPhone</span></a></div>
         <a class="btn btn-primary" href="https://antonio454.gumroad.com/l/finanzas-vtc" target="_blank" rel="noopener" style="margin-top:12px">Quiero mi acceso fundador</a>
@@ -597,7 +681,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <details class="reveal" style="--d:.36s"><summary>¿Puedo cambiar el aspecto?</summary><p>Sí: temas para la tarjeta principal y modo claro u oscuro, para verla bien de día y de noche en el coche.</p></details>
       <details class="reveal"><summary>¿Funciona en iPhone?</summary><p>Sí. En iPhone no se instala la APK de Android: se instala como app web desde Safari. Abre esta página en Safari (si vienes de WhatsApp, mantén pulsado el enlace y elige «Abrir en Safari»), pulsa «Instalar en iPhone», y ya dentro de la app toca Compartir → «Añadir a pantalla de inicio» → Añadir. Hazlo antes de empezar la prueba de 7 días, meter tu clave o importar tu Excel, porque la app instalada guarda los datos aparte de Safari. Después ábrela siempre desde su icono.</p></details>
       
-    </div>
+    <details class="reveal"><summary>¿En qué ciudades hay demanda de vuelos y trenes?</summary><p>En 10 ciudades de España: Alicante-Elche, Madrid, Barcelona, Valencia, Málaga, Sevilla, Palma, Bilbao, Zaragoza y Santiago. Ves las llegadas de vuelos y trenes por franjas dentro de la app; en Palma solo vuelos, porque no tiene AVE.</p></details>
+<details class="reveal"><summary>¿Y si llevo las cuentas en papel?</summary><p>También entra: haces una foto de tu papel y boli, la app lee las cifras y te las enseña en una revisión editable antes de guardar. Nada se guarda sin que lo veas.</p></details>
+</div>
   </div>
 </section>
 
@@ -631,6 +717,37 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   /* ===== Pack de idiomas: es (defecto), en, fr, pt, it, de, ar, ro, uk ===== */
   var ORDER=['en','fr','pt','it','de','ar','ro','uk'];
   var T={
+  "Todo lo que hace por ti":["Everything it does for you", "Tout ce qu'elle fait pour toi", "Tudo o que faz por ti", "Tutto quello che fa per te", "Alles, was sie für dich tut", "كل ما تفعله من أجلك", "Tot ce face pentru tine", "Все, що вона робить для тебе"],
+  "Una app. Todo tu mes bajo control.":["One app. Your whole month under control.", "Une app. Tout ton mois sous contrôle.", "Uma app. Todo o teu mês sob controlo.", "Un'app. Tutto il tuo mese sotto controllo.", "Eine App. Dein ganzer Monat im Griff.", "تطبيق واحد. شهرك كاملًا تحت السيطرة.", "O aplicație. Toată luna ta sub control.", "Один застосунок. Весь твій місяць під контролем."],
+  "Esto es lo que llevas dentro, además de tus cuentas claras de siempre.":["This is what you get inside, on top of your clear accounts.", "Voici ce que tu as dedans, en plus de tes comptes clairs.", "Isto é o que levas dentro, além das tuas contas claras.", "Questo è ciò che hai dentro, oltre ai tuoi conti chiari.", "Das steckt drin, zusätzlich zu deinen klaren Zahlen.", "هذا ما تحصل عليه بالداخل، إضافة إلى حساباتك الواضحة.", "Asta primești înăuntru, pe lângă conturile tale clare.", "Ось що всередині, окрім твоїх зрозумілих рахунків."],
+  "Cuentas claras":["Clear accounts", "Comptes clairs", "Contas claras", "Conti chiari", "Klare Zahlen", "حسابات واضحة", "Conturi clare", "Зрозумілі рахунки"],
+  "Diario o semanal en un solo calendario, como trabajes tú":["Daily or weekly in one calendar, however you work", "Quotidien ou hebdomadaire dans un seul calendrier, comme tu travailles", "Diário ou semanal num só calendário, como trabalhares", "Giornaliero o settimanale in un unico calendario, come lavori tu", "Täglich oder wöchentlich in einem Kalender, wie du arbeitest", "يومي أو أسبوعي في تقويم واحد، كما تعمل أنت", "Zilnic sau săptămânal într-un singur calendar, cum lucrezi tu", "Щоденно або щотижня в одному календарі, як працюєш ти"],
+  "Lavados, promociones, sanción y propinas en la cuenta":["Car washes, promotions, penalties and tips in the account", "Lavages, promotions, pénalité et pourboires dans le compte", "Lavagens, promoções, sanção e gorjetas na conta", "Lavaggi, promozioni, sanzione e mance nel conto", "Wäschen, Aktionen, Abzüge und Trinkgeld in der Rechnung", "الغسيل والعروض والخصومات والإكراميات في الحساب", "Spălări, promoții, sancțiune și bacșișuri în cont", "Миття, акції, штрафи та чайові в рахунку"],
+  "Total del mes: tu sueldo neto más tu comisión":["Month total: your net salary plus your commission", "Total du mois : ton salaire net plus ta commission", "Total do mês: o teu salário líquido mais a tua comissão", "Totale del mese: il tuo stipendio netto più la commissione", "Monatssumme: dein Nettogehalt plus deine Provision", "إجمالي الشهر: راتبك الصافي زائد عمولتك", "Totalul lunii: salariul tău net plus comisionul", "Підсумок місяця: твоя чиста зарплата плюс комісія"],
+  "Sin teclear":["No typing", "Sans saisir", "Sem digitar", "Senza digitare", "Ohne Tippen", "بدون كتابة", "Fără tastat", "Без введення вручну"],
+  "Capturas de Uber en 2 fotos, Bolt y Cabify, con revisión editable":["Uber screenshots in 2 photos, Bolt and Cabify, with editable review", "Captures Uber en 2 photos, Bolt et Cabify, avec révision modifiable", "Capturas da Uber em 2 fotos, Bolt e Cabify, com revisão editável", "Screenshot Uber in 2 foto, Bolt e Cabify, con revisione modificabile", "Uber-Screenshots in 2 Fotos, Bolt und Cabify, mit editierbarer Prüfung", "لقطات Uber في صورتين، وBolt وCabify، مع مراجعة قابلة للتعديل", "Capturi Uber în 2 poze, Bolt și Cabify, cu revizuire editabilă", "Скріншоти Uber у 2 фото, Bolt і Cabify, з редагованою перевіркою"],
+  "Foto de tu papel y boli, revisada antes de guardar":["Photo of your pen-and-paper notes, checked before saving", "Photo de ton papier et stylo, vérifiée avant d'enregistrer", "Foto do teu papel e caneta, revista antes de guardar", "Foto dei tuoi appunti su carta, controllata prima di salvare", "Foto deiner Notizen auf Papier, geprüft vor dem Speichern", "صورة ورقتك وقلمك، تُراجع قبل الحفظ", "Poza hârtiei și pixului tău, verificată înainte de salvare", "Фото твоїх записів на папері, перевірене перед збереженням"],
+  "Tu Excel entra directo, sin duplicar, y editable después":["Your Excel goes straight in, no duplicates, editable afterwards", "Ton Excel entre directement, sans doublons, modifiable ensuite", "O teu Excel entra direto, sem duplicar, e editável depois", "Il tuo Excel entra diretto, senza duplicati, modificabile dopo", "Dein Excel kommt direkt rein, ohne Duplikate, danach editierbar", "يدخل Excel مباشرة، دون تكرار، وقابل للتعديل بعدها", "Excelul tău intră direct, fără duplicate, editabil după", "Твій Excel заходить напряму, без дублів, редагується потім"],
+  "Demanda y calendario":["Demand and calendar", "Demande et calendrier", "Procura e calendário", "Domanda e calendario", "Nachfrage und Kalender", "الطلب والتقويم", "Cerere și calendar", "Попит і календар"],
+  "Vuelos y trenes por franjas, dentro de la app":["Flights and trains by time slot, inside the app", "Vols et trains par tranches, dans l'app", "Voos e comboios por faixas, dentro da app", "Voli e treni per fasce orarie, dentro l'app", "Flüge und Züge nach Zeitfenstern, in der App", "رحلات وقطارات حسب الفترات، داخل التطبيق", "Zboruri și trenuri pe intervale, în aplicație", "Рейси та поїзди за часовими проміжками, у застосунку"],
+  "«¿Dónde me pongo ahora?» y aviso de oleada alta":["“Where should I position now?” and high-surge alerts", "« Où je me place maintenant ? » et alerte de forte vague", "«Onde me ponho agora?» e aviso de vaga alta", "«Dove mi metto adesso?» e avviso di ondata alta", "„Wo stelle ich mich jetzt hin?“ und Alarm bei hoher Welle", "«أين أقف الآن؟» وتنبيه الموجة العالية", "„Unde mă așez acum?” și alertă de val mare", "«Де мені стати зараз?» і сповіщення про велику хвилю"],
+  "Calendario de festivos, puentes, cruceros y festivales por ciudad":["Calendar of holidays, long weekends, cruises and festivals by city", "Calendrier de fêtes, ponts, croisières et festivals par ville", "Calendário de feriados, pontes, cruzeiros e festivais por cidade", "Calendario di festività, ponti, crociere e festival per città", "Kalender mit Feiertagen, Brückentagen, Kreuzfahrten und Festivals pro Stadt", "تقويم العطل والجسور والرحلات البحرية والمهرجانات حسب المدينة", "Calendar de sărbători, punți, croaziere și festivaluri pe oraș", "Календар свят, довгих вихідних, круїзів і фестивалів за містом"],
+  "Palma: vuelos, sin AVE":["Palma: flights, no high-speed train", "Palma : vols, sans train à grande vitesse", "Palma: voos, sem comboio de alta velocidade", "Palma: voli, senza treno ad alta velocità", "Palma: Flüge, ohne Schnellzug", "بالما: رحلات، بدون قطار سريع", "Palma: zboruri, fără tren de mare viteză", "Пальма: рейси, без швидкісного поїзда"],
+  "Tu rendimiento":["Your performance", "Ton rendement", "O teu rendimento", "La tua resa", "Deine Leistung", "أداؤك", "Randamentul tău", "Твоя ефективність"],
+  "Media por día trabajado y tus euros por kilómetro":["Average per day worked and your euros per kilometre", "Moyenne par jour travaillé et tes euros par kilomètre", "Média por dia trabalhado e os teus euros por quilómetro", "Media per giorno lavorato e i tuoi euro per chilometro", "Durchschnitt pro Arbeitstag und deine Euro pro Kilometer", "المتوسط لكل يوم عمل واليورو لكل كيلومتر", "Media pe zi lucrată și euro pe kilometru", "Середнє за робочий день і євро за кілометр"],
+  "Récords: mejor día, semana, mes y año":["Records: best day, week, month and year", "Records : meilleur jour, semaine, mois et année", "Recordes: melhor dia, semana, mês e ano", "Record: miglior giorno, settimana, mese e anno", "Rekorde: bester Tag, Woche, Monat und Jahr", "الأرقام القياسية: أفضل يوم وأسبوع وشهر وسنة", "Recorduri: cea mai bună zi, săptămână, lună și an", "Рекорди: найкращий день, тиждень, місяць і рік"],
+  "Cuánto te falta para el objetivo y resumen semanal":["How much you need to hit your target, plus weekly summary", "Ce qu'il te manque pour l'objectif et résumé hebdomadaire", "Quanto te falta para o objetivo e resumo semanal", "Quanto ti manca all'obiettivo e riepilogo settimanale", "Wie viel dir zum Ziel fehlt, plus Wochenübersicht", "كم ينقصك للهدف وملخص أسبوعي", "Cât îți lipsește pentru obiectiv și rezumat săptămânal", "Скільки бракує до цілі та тижневий підсумок"],
+  "Tus datos, a tu manera":["Your data, your way", "Tes données, à ta façon", "Os teus dados, à tua maneira", "I tuoi dati, a modo tuo", "Deine Daten, auf deine Art", "بياناتك، على طريقتك", "Datele tale, în felul tău", "Твої дані, по-твоєму"],
+  "Copia de seguridad exportable, datos solo en tu móvil":["Exportable backup, data only on your phone", "Sauvegarde exportable, données uniquement sur ton téléphone", "Cópia de segurança exportável, dados só no teu telemóvel", "Backup esportabile, dati solo sul tuo telefono", "Exportierbares Backup, Daten nur auf deinem Handy", "نسخة احتياطية قابلة للتصدير، البيانات على هاتفك فقط", "Copie de siguranță exportabilă, date doar pe telefonul tău", "Експортована резервна копія, дані лише на твоєму телефоні"],
+  "Al pagar tras la prueba, tus datos se quedan como están":["When you pay after the trial, your data stays as it is", "En payant après l'essai, tes données restent telles quelles", "Ao pagar após o teste, os teus dados ficam como estão", "Pagando dopo la prova, i tuoi dati restano come sono", "Beim Bezahlen nach dem Test bleiben deine Daten wie sie sind", "عند الدفع بعد التجربة، تبقى بياناتك كما هي", "Când plătești după probă, datele tale rămân cum sunt", "Після оплати по завершенні проби твої дані лишаються як є"],
+  "9 idiomas, claro u oscuro, temas y aviso de actualización":["9 languages, light or dark, themes and update alerts", "9 langues, clair ou sombre, thèmes et alerte de mise à jour", "9 idiomas, claro ou escuro, temas e aviso de atualização", "9 lingue, chiaro o scuro, temi e avviso di aggiornamento", "9 Sprachen, hell oder dunkel, Designs und Update-Hinweis", "9 لغات، فاتح أو داكن، سمات وتنبيه بالتحديثات", "9 limbi, deschis sau închis, teme și alertă de actualizare", "9 мов, світла чи темна тема, оформлення та сповіщення про оновлення"],
+  "Demanda y calendario de eventos por ciudad":["Demand and event calendar by city", "Demande et calendrier d'événements par ville", "Procura e calendário de eventos por cidade", "Domanda e calendario eventi per città", "Nachfrage und Eventkalender pro Stadt", "الطلب وتقويم الفعاليات حسب المدينة", "Cerere și calendar de evenimente pe oraș", "Попит і календар подій за містом"],
+  "Récords, resumen semanal y cuánto falta para tu objetivo":["Records, weekly summary and how much to your target", "Records, résumé hebdomadaire et ce qu'il manque pour ton objectif", "Recordes, resumo semanal e quanto falta para o teu objetivo", "Record, riepilogo settimanale e quanto manca al tuo obiettivo", "Rekorde, Wochenübersicht und Abstand zum Ziel", "الأرقام القياسية والملخص الأسبوعي وكم ينقصك للهدف", "Recorduri, rezumat săptămânal și cât lipsește pentru obiectiv", "Рекорди, тижневий підсумок і скільки бракує до цілі"],
+  "Copia de seguridad y 9 idiomas":["Backup and 9 languages", "Sauvegarde et 9 langues", "Cópia de segurança e 9 idiomas", "Backup e 9 lingue", "Backup und 9 Sprachen", "نسخة احتياطية و9 لغات", "Copie de siguranță și 9 limbi", "Резервна копія та 9 мов"],
+  "¿En qué ciudades hay demanda de vuelos y trenes?":["Which cities have flight and train demand?", "Dans quelles villes y a-t-il la demande vols et trains ?", "Em que cidades há procura de voos e comboios?", "In quali città c'è domanda di voli e treni?", "In welchen Städten gibt es Flug- und Zugnachfrage?", "في أي مدن توجد طلبات الرحلات والقطارات؟", "În ce orașe există cerere de zboruri și trenuri?", "У яких містах є попит на рейси та поїзди?"],
+  "En 10 ciudades de España: Alicante-Elche, Madrid, Barcelona, Valencia, Málaga, Sevilla, Palma, Bilbao, Zaragoza y Santiago. Ves las llegadas de vuelos y trenes por franjas dentro de la app; en Palma solo vuelos, porque no tiene AVE.":["In 10 Spanish cities: Alicante-Elche, Madrid, Barcelona, Valencia, Málaga, Sevilla, Palma, Bilbao, Zaragoza and Santiago. You see flight and train arrivals by time slot inside the app; in Palma flights only, as it has no high-speed train.", "Dans 10 villes d'Espagne : Alicante-Elche, Madrid, Barcelone, Valence, Málaga, Séville, Palma, Bilbao, Saragosse et Saint-Jacques. Tu vois les arrivées de vols et trains par tranches dans l'app ; à Palma, vols uniquement, sans train à grande vitesse.", "Em 10 cidades de Espanha: Alicante-Elche, Madrid, Barcelona, Valência, Málaga, Sevilha, Palma, Bilbau, Saragoça e Santiago. Vês as chegadas de voos e comboios por faixas dentro da app; em Palma só voos, porque não tem comboio de alta velocidade.", "In 10 città della Spagna: Alicante-Elche, Madrid, Barcellona, Valencia, Málaga, Siviglia, Palma, Bilbao, Saragozza e Santiago. Vedi gli arrivi di voli e treni per fasce orarie dentro l'app; a Palma solo voli, perché non ha il treno ad alta velocità.", "In 10 Städten Spaniens: Alicante-Elche, Madrid, Barcelona, Valencia, Málaga, Sevilla, Palma, Bilbao, Saragossa und Santiago. Du siehst Flug- und Zugankünfte nach Zeitfenstern in der App; in Palma nur Flüge, da es keinen Schnellzug gibt.", "في 10 مدن إسبانية: أليكانتي-إلتشي، مدريد، برشلونة، فالنسيا، مالقة، إشبيلية، بالما، بلباو، سرقسطة وسانتياغو. ترى وصول الرحلات والقطارات حسب الفترات داخل التطبيق؛ في بالما رحلات فقط لأنه لا يوجد قطار سريع.", "În 10 orașe din Spania: Alicante-Elche, Madrid, Barcelona, Valencia, Málaga, Sevilla, Palma, Bilbao, Zaragoza și Santiago. Vezi sosirile de zboruri și trenuri pe intervale în aplicație; în Palma doar zboruri, pentru că nu are tren de mare viteză.", "У 10 містах Іспанії: Аліканте-Ельче, Мадрид, Барселона, Валенсія, Малага, Севілья, Пальма, Більбао, Сарагоса та Сантьяго. Бачиш прибуття рейсів і поїздів за проміжками у застосунку; у Пальмі лише рейси, бо немає швидкісного поїзда."],
+  "¿Y si llevo las cuentas en papel?":["What if I keep my accounts on paper?", "Et si je tiens mes comptes sur papier ?", "E se levo as contas em papel?", "E se tengo i conti su carta?", "Und wenn ich meine Zahlen auf Papier führe?", "وماذا لو كنت أكتب حساباتي على الورق؟", "Și dacă îmi țin conturile pe hârtie?", "А якщо я веду рахунки на папері?"],
+  "También entra: haces una foto de tu papel y boli, la app lee las cifras y te las enseña en una revisión editable antes de guardar. Nada se guarda sin que lo veas.":["That works too: take a photo of your pen-and-paper notes, the app reads the figures and shows them in an editable review before saving. Nothing is saved without you seeing it.", "Ça marche aussi : photo de ton papier et stylo, l'app lit les chiffres et te les montre en révision modifiable avant d'enregistrer. Rien ne s'enregistre sans que tu le voies.", "Também entra: fazes uma foto do teu papel e caneta, a app lê os números e mostra-os numa revisão editável antes de guardar. Nada se guarda sem veres.", "Funziona anche: foto dei tuoi appunti su carta, l'app legge le cifre e te le mostra in una revisione modificabile prima di salvare. Nulla si salva senza che tu lo veda.", "Geht auch: Foto deiner Notizen auf Papier, die App liest die Zahlen und zeigt sie in einer editierbaren Prüfung vor dem Speichern. Nichts wird ohne deine Sicht gespeichert.", "يعمل أيضًا: صوّر ورقتك وقلمك، يقرأ التطبيق الأرقام ويعرضها في مراجعة قابلة للتعديل قبل الحفظ. لا يُحفظ شيء دون أن تراه.", "Merge și așa: faci o poză hârtiei și pixului, aplicația citește cifrele și ți le arată într-o revizuire editabilă înainte de salvare. Nimic nu se salvează fără să vezi.", "Теж працює: фото твоїх записів на папері, застосунок читає цифри й показує їх у редагованій перевірці перед збереженням. Нічого не зберігається без твого перегляду."],
   "pago único":["one-time payment","paiement unique","pagamento único","pagamento unico","Einmalzahlung","دفعة واحدة","plată unică","одноразова оплата"],
   "Quiero mi acceso fundador":["I want my founder access","Je veux mon accès fondateur","Quero o meu acesso fundador","Voglio il mio accesso fondatore","Ich will meinen Gründerzugang","أريد وصول المؤسس","Vreau accesul meu de fondator","Хочу доступ засновника"],
   "Probar la calculadora":["Try the calculator","Essayer la calculatrice","Experimentar a calculadora","Prova il calcolatore","Rechner ausprobieren","جرّب الحاسبة","Încearcă calculatorul","Спробувати калькулятор"],
