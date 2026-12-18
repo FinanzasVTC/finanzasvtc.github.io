@@ -453,7 +453,7 @@ body.light .placeic{background:#10151c}
 .bandtime{font-weight:800;font-size:15.5px;white-space:nowrap}
 .bandcount{font-weight:700;white-space:nowrap}
 .pill{border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
-.pill.alta{background:var(--green);color:#04150a}
+.pill.alta{background:linear-gradient(90deg,#ff2d20,#ff6a00);color:#fff;box-shadow:0 0 14px rgba(255,45,32,.55)}
 .pill.media{background:rgba(245,197,24,.20);color:#f5c518}
 body.light .pill.media{background:rgba(245,197,24,.30);color:#7a5200}
 .pill.baja{background:var(--panel2);color:var(--mut);border:1px solid var(--line)}
@@ -463,7 +463,7 @@ body.light .pill.media{background:rgba(245,197,24,.30);color:#7a5200}
   animation:bandgrow .8s cubic-bezier(.2,1.2,.3,1)}
 [dir="rtl"] .bandbar i{transform-origin:right}
 @keyframes bandgrow{from{transform:scaleX(0)}}
-.bandbar i.alta{background:var(--green)}
+.bandbar i.alta{background:linear-gradient(90deg,#ff2d20,#ff7a00);box-shadow:0 0 12px rgba(255,45,32,.65)}
 .bandbar i.media{background:#f5c518}
 .bandbar i.baja{background:#5b6a78}
 .bandnote{font-size:13px;color:var(--mut);line-height:1.5;margin-top:8px}
@@ -1129,7 +1129,7 @@ main{max-width:540px;padding:14px 14px 104px}
 .chips .chip{flex:0 1 auto;min-width:76px}
 .seg{gap:6px;margin-bottom:12px}
 .seg button{min-height:42px;border-radius:13px;font-size:14px}
-.subnav{gap:3px;padding:3px;border-radius:14px;margin-bottom:12px}
+.subnav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;padding:3px;border-radius:14px;margin-bottom:12px;width:100%;box-sizing:border-box}.subnav button{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .subnav button{min-height:42px;border-radius:11px;font-size:14px}
 .field{margin-bottom:12px}
 .field label{font-size:12.5px;margin-bottom:6px}
@@ -2385,7 +2385,7 @@ function checkShortKey(key){
    servidor); con el marcador, demanda usa la foto incrustada y
    clave/prueba avisan sin conexión. */
 var SERVER_API="https://finanzas-vtc-claves.antonio1799lopez.workers.dev";
-var APP_VERSION="1.4.3";
+var APP_VERSION="1.4.4";
 function serverReady(){return SERVER_API.indexOf("TU-SUBDOMINIO")<0;}
 function sha256Hex(txt){
   if(!window.crypto||!crypto.subtle)return Promise.resolve(txt);
@@ -3388,7 +3388,7 @@ function curTraffic(){
   var z=curZone();if(!z||!TRAFFIC_DATA||!TRAFFIC_DATA.cities)return null;
   return TRAFFIC_DATA.cities[z.id]||null;
 }
-var FVTC_NOTIF_CHANNEL="fvtc-alerts-v2";
+var FVTC_NOTIF_CHANNEL="fvtc-alerts-v3";
 function ensureNotifChannel(cap){
   if(!cap||!cap.createChannel)return Promise.resolve();
   if(cap.deleteChannel)cap.deleteChannel({id:"fvtc-alerts-v1"}).catch(function(){});
@@ -3486,7 +3486,7 @@ function waveAlertCheck(){
   var nowD=new Date(),mins=nowD.getHours()*60+nowD.getMinutes();
   var band=snap.airport.bands.filter(function(b){
     var p=String(b.start||"").split(":"),st=(+p[0])*60+(+p[1]||0);
-    return (b.level==="high"||b.level==="muy_alta"||num(b.count)>=10)&&st>=mins-30&&st<=mins+90;
+    return ((b.level==="alta"&&num(b.count)>=10)||b.level==="muy_alta"||num(b.count)>=12)&&st>=mins-30&&st<=mins+90;
   })[0];
   if(!band)return;
   var z=curZone(),key="fvtc-wave-"+(z?z.id:"")+"-"+iso(nowD.getFullYear(),nowD.getMonth(),nowD.getDate())+"-"+band.start;
