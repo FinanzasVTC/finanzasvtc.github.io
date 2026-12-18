@@ -344,6 +344,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .btn{min-height:50px;padding:12px 18px;font-size:.95rem}
  .phone{max-width:330px;margin-inline:auto}
 }
+/* Descarga: Android e iPhone siempre visibles, elige cada uno */
+.dl-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px;max-width:560px}
+.dl-row .dl-btn{width:100%;white-space:nowrap;padding-inline:14px}
+.dl-row .btn-ghost{border-color:rgba(46,224,111,.45)}
+.dl-row.compact{margin-top:0;max-width:none}
+.final .dl-row{margin-inline:auto}
+@media(max-width:560px){.dl-row{grid-template-columns:1fr;max-width:none}.dl-row .dl-btn{min-height:54px}}
 </style>
 </head>
 <body>
@@ -378,8 +385,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
         <span class="price-note">Premium · pago único</span>
       </div>
       <p class="micro">Plan Básico gratis. Premium 14,99 € para los primeros 10 fundadores; después 19,99 €. Prueba Premium 7 días gratis.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/anthony17lpez/finanzas-vtc-descargas/releases/download/v1.0/finanzas-vtc.apk" data-device-cta="1" rel="noopener">Empezar gratis</a>
+      <div class="dl-row"><a class="btn btn-primary dl-btn" href="https://github.com/anthony17lpez/finanzas-vtc-descargas/releases/download/v1.0/finanzas-vtc.apk" data-dl="android" rel="noopener">Descargar para Android</a><a class="btn btn-ghost dl-btn" href="app/" data-dl="ios" rel="noopener">Instalar en iPhone</a></div>
+      <div class="cta-row" style="margin-top:12px">
         <a class="btn btn-ghost" href="#calculadora">Probar la calculadora</a>
       </div>
       <p class="micro">Cuando quieras Premium, pago seguro en Gumroad y entrega inmediata del PDF con tu acceso.</p>
@@ -555,7 +562,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
           <li><span class="mark">✓</span><span>Efectivo y propinas por plataforma</span></li>
           <li><span class="mark">✓</span><span>Datos guardados solo en tu móvil</span></li>
         </ul>
-        <a class="btn btn-ghost" href="https://github.com/anthony17lpez/finanzas-vtc-descargas/releases/download/v1.0/finanzas-vtc.apk" data-device-cta="1" rel="noopener">Empezar gratis</a>
+        <div class="dl-row compact"><a class="btn btn-primary dl-btn" href="https://github.com/anthony17lpez/finanzas-vtc-descargas/releases/download/v1.0/finanzas-vtc.apk" data-dl="android" rel="noopener">Descargar para Android</a><a class="btn btn-ghost dl-btn" href="app/" data-dl="ios" rel="noopener">Instalar en iPhone</a></div>
         <p class="micro">Sin tarjeta. Pásate a Premium cuando quieras desde la app.</p>
       </div>
       <div class="price-card plan-card reveal" style="--d:.1s">
@@ -609,9 +616,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   <div class="wrap">
     <h2 class="reveal" data-i18n-html="finalH2">Este mes, que no te pille<br>la liquidación por sorpresa.</h2>
     <p class="lead reveal" style="--d:.1s;margin-top:14px">Empieza gratis con el Plan Básico. Premium: prueba de 7 días, 14,99 € para los primeros 10 fundadores y 19,99 € después.</p>
-    <div class="cta-row reveal" style="--d:.2s">
-      <a class="btn btn-primary" href="https://github.com/anthony17lpez/finanzas-vtc-descargas/releases/download/v1.0/finanzas-vtc.apk" data-device-cta="1" rel="noopener">Empezar gratis</a>
-      <a class="btn btn-ghost" href="https://antonio454.gumroad.com/l/finanzas-vtc" target="_blank" rel="noopener">Quiero mi acceso fundador</a>
+    <div class="reveal" style="--d:.2s">
+      <div class="dl-row"><a class="btn btn-primary dl-btn" href="https://github.com/anthony17lpez/finanzas-vtc-descargas/releases/download/v1.0/finanzas-vtc.apk" data-dl="android" rel="noopener">Descargar para Android</a><a class="btn btn-ghost dl-btn" href="app/" data-dl="ios" rel="noopener">Instalar en iPhone</a></div>
+      <div class="cta-row" style="justify-content:center;margin-top:12px">
+        <a class="btn btn-ghost" href="https://antonio454.gumroad.com/l/finanzas-vtc" target="_blank" rel="noopener">Quiero mi acceso fundador</a>
+      </div>
     </div>
     <p class="micro reveal" style="--d:.28s">Plan Básico gratis · Premium pago único · Entrega inmediata en Gumroad tras pagar</p>
   </div>
@@ -716,6 +725,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   "Premium · pago único":["Premium · one-time payment", "Premium · paiement unique", "Premium · pagamento único", "Premium · pagamento unico", "Premium · Einmalzahlung", "Premium · دفعة واحدة", "Premium · plată unică", "Premium · одноразова оплата"],
   "Plan Básico gratis. Premium 14,99 € para los primeros 10 fundadores; después 19,99 €. Prueba Premium 7 días gratis.":["Free Basic Plan. Premium €14.99 for the first 10 founders; then €19.99. Try Premium free for 7 days.", "Plan Basique gratuit. Premium 14,99 € pour les 10 premiers fondateurs ; ensuite 19,99 €. Essaie Premium 7 jours gratuitement.", "Plano Básico grátis. Premium 14,99 € para os primeiros 10 fundadores; depois 19,99 €. Experimenta o Premium 7 dias grátis.", "Piano Base gratuito. Premium 14,99 € per i primi 10 fondatori; poi 19,99 €. Prova Premium gratis per 7 giorni.", "Kostenloser Basis-Plan. Premium 14,99 € für die ersten 10 Gründer; danach 19,99 €. Teste Premium 7 Tage kostenlos.", "الخطة الأساسية مجانًا. Premium بسعر 14,99 € لأول 10 مؤسسين؛ بعد ذلك 19,99 €. جرّب Premium مجانًا لمدة 7 أيام.", "Plan de bază gratuit. Premium 14,99 € pentru primii 10 fondatori; apoi 19,99 €. Încearcă Premium gratuit 7 zile.", "Безкоштовний базовий план. Premium 14,99 € для перших 10 засновників; далі 19,99 €. Спробуй Premium безкоштовно 7 днів."],
   "Empezar gratis":["Start for free", "Commencer gratuitement", "Começar grátis", "Inizia gratis", "Kostenlos starten", "ابدأ مجانًا", "Începe gratuit", "Почати безкоштовно"],
+  "Descargar para Android":["Download for Android", "Télécharger pour Android", "Transferir para Android", "Scarica per Android", "Für Android herunterladen", "تنزيل لأندرويد", "Descarcă pentru Android", "Завантажити для Android"],
+  "Instalar en iPhone":["Install on iPhone", "Installer sur iPhone", "Instalar no iPhone", "Installa su iPhone", "Auf dem iPhone installieren", "التثبيت على آيفون", "Instalează pe iPhone", "Встановити на iPhone"],
   "Cuando quieras Premium, pago seguro en Gumroad y entrega inmediata del PDF con tu acceso.":["When you want Premium, secure payment on Gumroad and instant delivery of the PDF with your access.", "Quand tu voudras Premium, paiement sécurisé sur Gumroad et livraison immédiate du PDF avec ton accès.", "Quando quiseres o Premium, pagamento seguro no Gumroad e entrega imediata do PDF com o teu acesso.", "Quando vorrai Premium, pagamento sicuro su Gumroad e consegna immediata del PDF con il tuo accesso.", "Wenn du Premium willst: sichere Zahlung über Gumroad und sofortige Zustellung des PDFs mit deinem Zugang.", "عندما تريد Premium، دفع آمن عبر Gumroad وتسليم فوري لملف PDF مع وصولك.", "Când vrei Premium, plată sigură pe Gumroad și livrare imediată a PDF-ului cu accesul tău.", "Коли захочеш Premium — безпечна оплата через Gumroad і миттєва доставка PDF з твоїм доступом."],
   "Plan Básico gratis":["Free Basic Plan", "Plan Basique gratuit", "Plano Básico grátis", "Piano Base gratuito", "Kostenloser Basis-Plan", "الخطة الأساسية مجانًا", "Plan de bază gratuit", "Безкоштовний базовий план"],
   "Prueba Premium 7 días":["7-day Premium trial", "Essai Premium 7 jours", "Teste Premium de 7 dias", "Prova Premium di 7 giorni", "7 Tage Premium testen", "تجربة Premium لمدة 7 أيام", "Probă Premium de 7 zile", "Пробний Premium на 7 днів"],
@@ -1079,24 +1090,18 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </script>
 
 <script>
-/* Botones según dispositivo: Android = APK; iPhone/iPad = PWA en /app/ */
+/* Descarga: Android e iPhone siempre visibles; se resalta el del dispositivo */
 (function(){
   var ua=navigator.userAgent||"";
   var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&(navigator.maxTouchPoints||0)>1);
   var isAndroid=/Android/i.test(ua);
   var inApp=/WhatsApp|Instagram|FBAN|FBAV|FB_IAB/i.test(ua)||(isIOS&&!/Safari\/|CriOS|FxiOS|EdgiOS/i.test(ua));
   var note=document.getElementById("device-note");
-  document.querySelectorAll("[data-device-cta]").forEach(function(a){
-    if(isIOS){
-      a.href="app/";
-      a.textContent="Instalar en iPhone";
-      a.removeAttribute("target");
-    }else if(isAndroid){
-      a.textContent="Descargar para Android";
-    }else{
-      a.href="app/";
-      a.textContent="Abrir la app web";
-    }
+  var mine=isIOS?"ios":(isAndroid?"android":null);
+  if(mine)document.querySelectorAll("[data-dl]").forEach(function(a){
+    var on=a.getAttribute("data-dl")===mine;
+    a.classList.toggle("btn-primary",on);
+    a.classList.toggle("btn-ghost",!on);
   });
   if(note){
     note.textContent=isIOS
