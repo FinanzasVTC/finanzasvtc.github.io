@@ -60,6 +60,28 @@ input,select{font-family:inherit;font-variant-numeric:tabular-nums}
 
 .card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);
   border-radius:var(--radius);padding:18px;margin-bottom:14px;position:relative;overflow:hidden}
+.jhead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.jhead h3{font-size:15px;font-weight:800;letter-spacing:.02em;margin:0}
+.jpill{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.jpill.on{color:#22c55e;border-color:rgba(34,197,94,.4)}
+.jpill.on i{width:7px;height:7px;border-radius:50%;background:#22c55e;animation:jpulse 1.6s ease-in-out infinite}
+@keyframes jpulse{0%,100%{opacity:1}50%{opacity:.35}}
+.jbig{font-size:34px;font-weight:850;letter-spacing:-.02em;line-height:1.05;margin:12px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.jbig small{font-size:15px;font-weight:700;color:var(--mut)}
+.jsub{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.jstats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:14px 0 12px}
+.jstat{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:9px 6px;text-align:center;min-width:0}
+.jstat b{display:block;font-size:14.5px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.jstat span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:2px}
+.jhist{margin-top:10px}
+.jhist summary{font-size:12.5px;font-weight:700;color:var(--mut);cursor:pointer;list-style:none;padding:4px 0}
+.jhist summary::-webkit-details-marker{display:none}
+.jrow{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}
+.jrow .jt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jrow .jt b{font-weight:800}
+.jrow .jt span{color:var(--mut)}
+.jicon{flex:none;width:34px;height:34px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);color:var(--mut);font-size:14px;display:grid;place-items:center;cursor:pointer}
+.jicon.del{color:#f87171}
 .reveal{opacity:0;transform:translateY(26px) scale(.985);filter:blur(6px);
   transition:opacity .65s ease,transform .65s cubic-bezier(.2,1.45,.3,1),filter .65s ease}
 .reveal.in{opacity:1;transform:none;filter:none}
@@ -2319,7 +2341,7 @@ function checkShortKey(key){
    servidor); con el marcador, demanda usa la foto incrustada y
    clave/prueba avisan sin conexión. */
 var SERVER_API="https://finanzas-vtc-claves.antonio1799lopez.workers.dev";
-var APP_VERSION="1.4.0";
+var APP_VERSION="1.4.1";
 function serverReady(){return SERVER_API.indexOf("TU-SUBDOMINIO")<0;}
 function sha256Hex(txt){
   if(!window.crypto||!crypto.subtle)return Promise.resolve(txt);
@@ -3550,7 +3572,31 @@ function jornadaHorasSemana(){var hoy=new Date();var lun=new Date(hoy);lun.setDa
 function jornadaHorasMes(y,m){var tot=0;Object.keys(state.jornadas||{}).forEach(function(k){var a=k.split("-");if(+a[0]===y&&+a[1]===m+1)jornadaList(k).forEach(function(j){if(j.horaInicio)tot+=jornadaHoras(j);});});return tot;}
 function dtLocal(ts){var d=new Date(ts);function z(n){return String(n).padStart(2,"0");}return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())+"T"+z(d.getHours())+":"+z(d.getMinutes());}
 setInterval(function(){if(esPropietario()&&state.settings.jornadaKm&&jornadaAbierta()&&!document.querySelector(".sheet.open"))renderAll();},60000);
-function jornadaCard(){if(!esPropietario()||!state.settings.jornadaKm)return "";var hoy=iso(now.getFullYear(),now.getMonth(),now.getDate());var list=jornadaList(hoy);var ab=jornadaAbierta();var abierta=!!ab;var prev=(ab&&ab.fecha!==hoy)?'<div class="rowline" style="padding:6px 0"><span>'+ab.fecha+' · '+fmt0(ab.j.inicio)+' → …</span><b>abierta'+(ab.j.horaInicio?" · "+fmtHoras(jornadaHoras(ab.j)):"")+'</b><button class="btn ghostb" style="width:auto;padding:6px 10px" data-act="jornada-edit" data-i="'+ab.i+'" data-fecha="'+ab.fecha+'">Editar</button><button class="btn ghostb" style="width:auto;padding:6px 10px;color:#f87171" data-act="jornada-delete" data-i="'+ab.i+'" data-fecha="'+ab.fecha+'">Borrar</button></div>':"";var hist=prev+list.map(function(j,i){return '<div class="rowline" style="padding:6px 0"><span>'+(i+1)+'. '+fmt0(j.inicio)+' → '+(j.fin?fmt0(j.fin):"…")+'</span><b>'+(j.fin?fmt0(j.km)+" km":"abierta")+(j.horaInicio?" · "+fmtHoras(jornadaHoras(j)):"")+'</b><button class="btn ghostb" style="width:auto;padding:6px 10px" data-act="jornada-edit" data-i="'+i+'" data-fecha="'+hoy+'">Editar</button><button class="btn ghostb" style="width:auto;padding:6px 10px;color:#f87171" data-act="jornada-delete" data-i="'+i+'" data-fecha="'+hoy+'">Borrar</button></div>';}).join("");return '<div class="card reveal"><h3 style="font-size:16px;margin-bottom:8px">Jornada · km</h3>'+(hist||'<div class="small mut" style="margin-bottom:12px">Marca km al empezar y al terminar.</div>')+'<div class="small mut" style="margin-top:8px">Semana: '+fmtHoras(jornadaHorasSemana())+' · Este mes: '+fmt0(jornadaKmMes(now.getFullYear(),now.getMonth()))+' km · '+fmtHoras(jornadaHorasMes(now.getFullYear(),now.getMonth()))+'</div><button class="btn" data-act="jornada-km" style="margin-top:10px">'+(abierta?"Fin jornada":list.length?"Nueva jornada":"Inicio jornada")+'</button></div>';}
+function jornadaCard(){if(!esPropietario()||!state.settings.jornadaKm)return "";
+var hoy=iso(now.getFullYear(),now.getMonth(),now.getDate());var list=jornadaList(hoy);var ab=jornadaAbierta();
+function hhmm(ts){if(!ts)return "";var d=new Date(ts);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");}
+var kmHoy=0,hHoy=0;list.forEach(function(j){kmHoy+=Math.max(0,num(j.km));if(j.horaInicio)hHoy+=jornadaHoras(j);});
+var pill,big,sub;
+if(ab){pill='<span class="jpill on"><i></i>En marcha</span>';
+big='<div class="jbig">'+fmtHoras(jornadaHoras(ab.j))+'</div>';
+sub='<div class="jsub">Desde las '+hhmm(ab.j.horaInicio)+(ab.fecha!==hoy?" · "+ab.fecha:"")+' · km '+fmt0(ab.j.inicio)+'</div>';}
+else if(list.length){pill='<span class="jpill">Hecha hoy</span>';
+big='<div class="jbig">'+fmt0(kmHoy)+' <small>km</small></div>';
+sub='<div class="jsub">'+fmtHoras(hHoy)+' trabajadas hoy</div>';}
+else{pill='<span class="jpill">Sin empezar</span>';
+big='<div class="jbig">— <small>km</small></div>';
+sub='<div class="jsub">Pulsa Inicio al arrancar</div>';}
+var stats='<div class="jstats">'
++'<div class="jstat"><b>'+fmtHoras(hHoy+(ab&&ab.fecha!==hoy?jornadaHoras(ab.j):0))+'</b><span>Hoy</span></div>'
++'<div class="jstat"><b>'+fmtHoras(jornadaHorasSemana())+'</b><span>Semana</span></div>'
++'<div class="jstat"><b>'+fmt0(jornadaKmMes(now.getFullYear(),now.getMonth()))+' km</b><span>Mes · '+fmtHoras(jornadaHorasMes(now.getFullYear(),now.getMonth()))+'</span></div></div>';
+function jrow(j,i,fecha){return '<div class="jrow"><div class="jt"><b>'+fmt0(j.inicio)+' → '+(j.fin?fmt0(j.fin):"…")+'</b> <span>'+(j.fin?fmt0(j.km)+" km · ":"")+fmtHoras(jornadaHoras(j))+(fecha!==hoy?" · "+fecha:"")+'</span></div>'
++'<button class="jicon" aria-label="Editar" data-act="jornada-edit" data-i="'+i+'" data-fecha="'+fecha+'">✎</button>'
++'<button class="jicon del" aria-label="Borrar" data-act="jornada-delete" data-i="'+i+'" data-fecha="'+fecha+'">🗑</button></div>';}
+var rows=((ab&&ab.fecha!==hoy)?jrow(ab.j,ab.i,ab.fecha):"")+list.map(function(j,i){return jrow(j,i,hoy);}).join("");
+var hist=rows?'<details class="jhist"><summary>Historial de hoy ▾</summary>'+rows+'</details>':"";
+return '<div class="card reveal"><div class="jhead"><h3>Jornada</h3>'+pill+'</div>'+big+sub+stats
++'<button class="btn" data-act="jornada-km" style="width:100%">'+(ab?"Fin jornada":list.length?"Nueva jornada":"Inicio jornada")+'</button>'+hist+'</div>';}
 var jornadaEdit=null;
 function deleteJornada(fecha,i){if(!esPropietario())return;var list=jornadaList(fecha).slice();if(!list[i])return;if(!confirm("¿Borrar esta jornada?"))return;list.splice(i,1);state.jornadas=state.jornadas||{};if(list.length)state.jornadas[fecha]=list;else delete state.jornadas[fecha];jornadaEdit=null;save();closeSheet();renderAll();toast("Jornada borrada");}
 function openJornada(idx,fechaOpt){if(!esPropietario())return;var hoy=iso(now.getFullYear(),now.getMonth(),now.getDate());var ab=(idx==null&&!fechaOpt)?jornadaAbierta():null;var fecha=fechaOpt||(ab?ab.fecha:hoy);var list=jornadaList(fecha);var j=(idx!=null&&list[idx])?list[idx]:(ab?ab.j:{});jornadaEdit={fecha:fecha,i:(idx!=null?idx:(ab?ab.i:-1))};openSheet('<h3>Jornada · km</h3><div class="field"><label>Día inicio</label><input id="j-fecha" type="date" value="'+fecha+'"></div><div class="field"><label>Km inicio</label><input id="j-inicio" type="number" inputmode="numeric" value="'+(j.inicio||"")+'"></div><div class="field"><label>Hora inicio</label><input id="j-hora-inicio" type="datetime-local" value="'+dtLocal(j.horaInicio||Date.now())+'"></div><div class="field"><label>Km fin</label><input id="j-fin" type="number" inputmode="numeric" value="'+(j.fin||"")+'"></div><div class="field"><label>Hora fin</label><input id="j-hora-fin" type="datetime-local" value="'+(j.horaFin?dtLocal(j.horaFin):(j.inicio&&!j.fin?dtLocal(Date.now()):""))+'"></div><p class="small mut">Queda asignada al día de inicio aunque termines de madrugada. Tras Fin puedes iniciar otra jornada inmediata.</p><button class="btn" data-act="save-jornada">Guardar</button><button class="btn ghostb" data-act="save-jornada-wa" style="margin-top:8px">Guardar y abrir WhatsApp</button><button class="btn ghostb" data-act="close-sheet" style="margin-top:8px">Cancelar</button>'+(jornadaEdit.i>=0?'<button class="btn ghostb" data-act="delete-jornada" style="margin-top:8px;color:#f87171">Borrar jornada</button>':"")); }
