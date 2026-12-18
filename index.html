@@ -332,6 +332,18 @@ html.js .sticky.show{transform:none}
 [dir="rtl"] .benefit .b-num{right:auto;left:22px}
 [dir="rtl"] .benefit h3{padding-right:0;padding-left:34px}
 @media(min-width:860px){.hero{padding-top:92px}}
+
+/* Escala móvil compacta */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media(max-width:700px){
+ .wrap{width:calc(100% - 28px)}
+ .hero{padding:30px 0 54px}
+ h1{font-size:clamp(2rem,9.5vw,2.7rem);margin:14px 0 12px;line-height:1.05}
+ .hero-sub{font-size:1rem}
+ section{padding:44px 0 58px}
+ .btn{min-height:50px;padding:12px 18px;font-size:.95rem}
+ .phone{max-width:330px;margin-inline:auto}
+}
 </style>
 </head>
 <body>
@@ -367,10 +379,11 @@ html.js .sticky.show{transform:none}
       </div>
       <p class="micro">Plan Básico gratis. Premium 14,99 € para los primeros 10 fundadores; después 19,99 €. Prueba Premium 7 días gratis.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/anthony17lpez/finanzas-vtc-descargas/releases/download/v1.0/finanzas-vtc.apk" rel="noopener">Empezar gratis</a>
+        <a class="btn btn-primary" href="https://github.com/anthony17lpez/finanzas-vtc-descargas/releases/download/v1.0/finanzas-vtc.apk" data-device-cta="1" rel="noopener">Empezar gratis</a>
         <a class="btn btn-ghost" href="#calculadora">Probar la calculadora</a>
       </div>
       <p class="micro">Cuando quieras Premium, pago seguro en Gumroad y entrega inmediata del PDF con tu acceso.</p>
+      <p class="micro" id="device-note" style="color:#9fe8bb"></p>
       <div class="trust">
         <span>Plan Básico gratis</span><span>Prueba Premium 7 días</span><span>Datos solo en tu móvil</span>
       </div>
@@ -542,7 +555,7 @@ html.js .sticky.show{transform:none}
           <li><span class="mark">✓</span><span>Efectivo y propinas por plataforma</span></li>
           <li><span class="mark">✓</span><span>Datos guardados solo en tu móvil</span></li>
         </ul>
-        <a class="btn btn-ghost" href="https://github.com/anthony17lpez/finanzas-vtc-descargas/releases/download/v1.0/finanzas-vtc.apk" rel="noopener">Empezar gratis</a>
+        <a class="btn btn-ghost" href="https://github.com/anthony17lpez/finanzas-vtc-descargas/releases/download/v1.0/finanzas-vtc.apk" data-device-cta="1" rel="noopener">Empezar gratis</a>
         <p class="micro">Sin tarjeta. Pásate a Premium cuando quieras desde la app.</p>
       </div>
       <div class="price-card plan-card reveal" style="--d:.1s">
@@ -586,6 +599,8 @@ html.js .sticky.show{transform:none}
       <details class="reveal" style="--d:.3s"><summary>¿Cómo funciona la prueba Premium de 7 días?</summary><p>Pruebas Premium gratis durante 7 días. Si te convence, lo activas con un pago único: 14,99 € si eres de los primeros 10 fundadores y 19,99 € después. Sin suscripción mensual.</p></details>
       <details class="reveal" style="--d:.33s"><summary>¿Los vuelos y trenes están en el plan gratis?</summary><p>No. Las llegadas de vuelos y trenes por franjas son solo de Premium, igual que las capturas automáticas, la importación de Excel, el resumen del año y el €/km.</p></details>
       <details class="reveal" style="--d:.36s"><summary>¿Puedo cambiar el aspecto?</summary><p>Sí: temas para la tarjeta principal y modo claro u oscuro, para verla bien de día y de noche en el coche.</p></details>
+      <details class="reveal"><summary>¿Funciona en iPhone?</summary><p>Sí. En iPhone no se instala la APK de Android: se instala como app web desde Safari. Abre esta página en Safari (si vienes de WhatsApp, mantén pulsado el enlace y elige «Abrir en Safari»), pulsa «Instalar en iPhone», y ya dentro de la app toca Compartir → «Añadir a pantalla de inicio» → Añadir. Hazlo antes de empezar la prueba de 7 días, meter tu clave o importar tu Excel, porque la app instalada guarda los datos aparte de Safari. Después ábrela siempre desde su icono.</p></details>
+      
     </div>
   </div>
 </section>
@@ -595,7 +610,7 @@ html.js .sticky.show{transform:none}
     <h2 class="reveal" data-i18n-html="finalH2">Este mes, que no te pille<br>la liquidación por sorpresa.</h2>
     <p class="lead reveal" style="--d:.1s;margin-top:14px">Empieza gratis con el Plan Básico. Premium: prueba de 7 días, 14,99 € para los primeros 10 fundadores y 19,99 € después.</p>
     <div class="cta-row reveal" style="--d:.2s">
-      <a class="btn btn-primary" href="https://github.com/anthony17lpez/finanzas-vtc-descargas/releases/download/v1.0/finanzas-vtc.apk" rel="noopener">Empezar gratis</a>
+      <a class="btn btn-primary" href="https://github.com/anthony17lpez/finanzas-vtc-descargas/releases/download/v1.0/finanzas-vtc.apk" data-device-cta="1" rel="noopener">Empezar gratis</a>
       <a class="btn btn-ghost" href="https://antonio454.gumroad.com/l/finanzas-vtc" target="_blank" rel="noopener">Quiero mi acceso fundador</a>
     </div>
     <p class="micro reveal" style="--d:.28s">Plan Básico gratis · Premium pago único · Entrega inmediata en Gumroad tras pagar</p>
@@ -1060,6 +1075,36 @@ html.js .sticky.show{transform:none}
     onScroll();
   });
   onScroll();
+})();
+</script>
+
+<script>
+/* Botones según dispositivo: Android = APK; iPhone/iPad = PWA en /app/ */
+(function(){
+  var ua=navigator.userAgent||"";
+  var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==="MacIntel"&&(navigator.maxTouchPoints||0)>1);
+  var isAndroid=/Android/i.test(ua);
+  var inApp=/WhatsApp|Instagram|FBAN|FBAV|FB_IAB/i.test(ua)||(isIOS&&!/Safari\/|CriOS|FxiOS|EdgiOS/i.test(ua));
+  var note=document.getElementById("device-note");
+  document.querySelectorAll("[data-device-cta]").forEach(function(a){
+    if(isIOS){
+      a.href="app/";
+      a.textContent="Instalar en iPhone";
+      a.removeAttribute("target");
+    }else if(isAndroid){
+      a.textContent="Descargar para Android";
+    }else{
+      a.href="app/";
+      a.textContent="Abrir la app web";
+    }
+  });
+  if(note){
+    note.textContent=isIOS
+      ?(inApp?"Estás dentro de WhatsApp u otra app: mantén pulsado el enlace y elige «Abrir en Safari» para instalarla bien en tu iPhone."
+              :"En iPhone se instala desde Safari: pulsa «Instalar en iPhone» y luego Compartir → «Añadir a pantalla de inicio».")
+      :(isAndroid?"En Android se descarga la APK y se instala encima de la anterior, conservando tus datos."
+                 :"En Android se descarga la APK; en iPhone se instala desde Safari en la pantalla de inicio.");
+  }
 })();
 </script>
 </body>
