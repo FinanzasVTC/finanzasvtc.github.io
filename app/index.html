@@ -453,7 +453,9 @@ body.light .placeic{background:#10151c}
 .bandtime{font-weight:800;font-size:15.5px;white-space:nowrap}
 .bandcount{font-weight:700;white-space:nowrap}
 .pill{border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800;white-space:nowrap}
-.pill.alta{background:linear-gradient(90deg,#ff2d20,#ff6a00);color:#fff;box-shadow:0 0 14px rgba(255,45,32,.55)}
+.pill.alta{background:rgba(34,197,94,.22);color:#4ade80}
+body.light .pill.alta{background:rgba(34,197,94,.25);color:#15803d}
+.pill.muy_alta{background:linear-gradient(90deg,#ff2d20,#ff6a00);color:#fff;box-shadow:0 0 14px rgba(255,45,32,.55)}
 .pill.media{background:rgba(245,197,24,.20);color:#f5c518}
 body.light .pill.media{background:rgba(245,197,24,.30);color:#7a5200}
 .pill.baja{background:var(--panel2);color:var(--mut);border:1px solid var(--line)}
@@ -463,7 +465,8 @@ body.light .pill.media{background:rgba(245,197,24,.30);color:#7a5200}
   animation:bandgrow .8s cubic-bezier(.2,1.2,.3,1)}
 [dir="rtl"] .bandbar i{transform-origin:right}
 @keyframes bandgrow{from{transform:scaleX(0)}}
-.bandbar i.alta{background:linear-gradient(90deg,#ff2d20,#ff7a00);box-shadow:0 0 12px rgba(255,45,32,.65)}
+.bandbar i.alta{background:#22c55e}
+.bandbar i.muy_alta{background:linear-gradient(90deg,#ff2d20,#ff7a00);box-shadow:0 0 12px rgba(255,45,32,.65)}
 .bandbar i.media{background:#f5c518}
 .bandbar i.baja{background:#5b6a78}
 .bandnote{font-size:13px;color:var(--mut);line-height:1.5;margin-top:8px}
@@ -1129,7 +1132,7 @@ main{max-width:540px;padding:14px 14px 104px}
 .chips .chip{flex:0 1 auto;min-width:76px}
 .seg{gap:6px;margin-bottom:12px}
 .seg button{min-height:42px;border-radius:13px;font-size:14px}
-.subnav{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;padding:3px;border-radius:14px;margin-bottom:12px;width:100%;box-sizing:border-box}.subnav button{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.subnav{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:14px;margin-bottom:12px;width:100%;box-sizing:border-box}.subnav3{grid-template-columns:1fr 1fr 1fr}.subnav button{width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .subnav button{min-height:42px;border-radius:11px;font-size:14px}
 .field{margin-bottom:12px}
 .field label{font-size:12.5px;margin-bottom:6px}
@@ -2009,6 +2012,7 @@ dem_trains_unit:["trenes", "trains", "trains", "comboios", "treni", "Züge", "ق
 dem_flight_unit:["vuelo","flight","vol","voo","volo","Flug","رحلة","zbor","рейс"],
 dem_train_unit:["tren","train","train","comboio","treno","Zug","قطار","tren","потяг"],
 dem_lvl_alta:["Demanda alta", "High demand", "Demande forte", "Procura alta", "Domanda alta", "Hohe Nachfrage", "طلب عالٍ", "Cerere mare", "Високий попит"],
+dem_lvl_muy_alta:["Demanda muy alta", "Very high demand", "Demande très forte", "Procura muito alta", "Domanda molto alta", "Sehr hohe Nachfrage", "طلب عالٍ جداً", "Cerere foarte mare", "Дуже високий попит"],
 dem_lvl_media:["Demanda media", "Medium demand", "Demande moyenne", "Procura média", "Domanda media", "Mittlere Nachfrage", "طلب متوسط", "Cerere medie", "Середній попит"],
 dem_lvl_baja:["Demanda baja", "Low demand", "Demande faible", "Procura baixa", "Domanda bassa", "Niedrige Nachfrage", "طلب منخفض", "Cerere mică", "Низький попит"],
 dem_position:["Posiciónate {time}", "Position yourself {time}", "Place-toi à {time}", "Posiciona-te às {time}", "Posizionati alle {time}", "Positioniere dich {time}", "تمركز في {time}", "Poziționează-te la {time}", "Займи позицію о {time}"],
@@ -2385,7 +2389,7 @@ function checkShortKey(key){
    servidor); con el marcador, demanda usa la foto incrustada y
    clave/prueba avisan sin conexión. */
 var SERVER_API="https://finanzas-vtc-claves.antonio1799lopez.workers.dev";
-var APP_VERSION="1.4.4";
+var APP_VERSION="1.4.5";
 function serverReady(){return SERVER_API.indexOf("TU-SUBDOMINIO")<0;}
 function sha256Hex(txt){
   if(!window.crypto||!crypto.subtle)return Promise.resolve(txt);
@@ -3171,7 +3175,7 @@ function bandDate(timeStr){
 }
 function snapshotLevel(){
   if(snapshotAgeMin()>=180)return "unknown";
-  var nowMs=Date.now(),rank={baja:1,media:2,alta:3},best=0,hasFuture=false;
+  var nowMs=Date.now(),rank={baja:1,media:2,alta:3,muy_alta:4},best=0,hasFuture=false;
   var snapC=curSnapshot();if(!snapC)return "unknown";
   [snapC.airport,snapC.trains].forEach(function(place){
     if(place.unverified)return;
@@ -3217,7 +3221,7 @@ function dondePonerseAhora(snap,nowMs,ageMin,bandTime){
     return {accion:"sin_datos",stale:false,siguiente:null};
   if(ageMin>=180)
     return {accion:"sin_datos",stale:true,siguiente:null};
-  var rank={baja:1,low:1,media:2,med:2,medium:2,alta:3,high:3,muy_alta:3};
+  var rank={baja:1,low:1,media:2,med:2,medium:2,alta:3,high:3,muy_alta:4};
   var ahora=[],despues=[];
   [["aeropuerto",snap.airport],["estacion",snap.trains]]
   .forEach(function(par){
@@ -3276,7 +3280,7 @@ function openDondePonerse(nowMs){
       body+='<div class="wheredetail"><b>'+esc(placeName)+'</b><br>'
         +esc(tr("where_detail",{count:r.count,unit:unit,
           start:r.start,end:r.end,
-          level:tr("dem_lvl_"+(r.nivel>=3?"alta":"media"))}))
+          level:tr("dem_lvl_"+(r.nivel>=4?"muy_alta":r.nivel>=3?"alta":"media"))}))
         +(r.recommendedAt&&!r.enCurso
           ?'<br>'+esc(tr("where_position_at",{time:r.recommendedAt}))
           :"")
@@ -3316,7 +3320,8 @@ function openDondePonerse(nowMs){
     +'<button class="btn" data-act="goto-demanda">'
     +tr("where_view_demand")+'</button></div>');
 }
-function demandPlaceCard(title,subtitle,unit,unitOne,place,icon,url,btnKey){
+function bandLevel(kind,count){count=num(count);if(kind==="trains")return count>=7?"muy_alta":count>=5?"alta":count>=3?"media":"baja";return count>=10?"muy_alta":count>=6?"alta":count>=3?"media":"baja";}
+function demandPlaceCard(title,subtitle,unit,unitOne,place,icon,url,btnKey,kind){
   var bands=place.bands||[];
   var maxCount=Math.max.apply(null,[1].concat(bands.map(function(b){return b.count;})));
   var nowMs=Date.now();
@@ -3324,12 +3329,13 @@ function demandPlaceCard(title,subtitle,unit,unitOne,place,icon,url,btnKey){
     var st=bandDate(b.start).getTime(),en=bandDate(b.end).getTime();
     var cls=st<=nowMs&&nowMs<en?" now":(en<=nowMs?" past":"");
     var w=Math.max(b.count>0?6:0,Math.round(b.count/maxCount*100));
+    var lvl=bandLevel(kind,b.count);
     return '<div class="band'+cls+'"><div class="bandtop">'
       +'<span class="bandtime">'+esc(b.start)+'–'+esc(b.end)+'</span>'
       +'<span class="bandcount">'+b.count+' '+esc(b.count===1?unitOne:unit)+'</span>'
-      +'<span class="pill '+esc(b.level)+'">'+tr("dem_lvl_"+b.level)+'</span>'
+      +'<span class="pill '+lvl+'">'+tr("dem_lvl_"+lvl)+'</span>'
       +(b.recommendedAt&&bandDate(b.recommendedAt).getTime()>nowMs?'<span class="pill rec">'+tr("dem_position",{time:esc(b.recommendedAt)})+'</span>':"")
-      +'</div><div class="bandbar" aria-hidden="true"><i class="'+esc(b.level)+'" style="width:'+w+'%"></i></div>'
+      +'</div><div class="bandbar" aria-hidden="true"><i class="'+lvl+'" style="width:'+w+'%"></i></div>'
       +(b.note?'<div class="bandnote">'+esc(b.note)+'</div>':"")
       +((b.arrivals&&b.arrivals.length)?'<div class="arrivals">'+b.arrivals.slice(0,12).map(function(a){
           return '<span class="arrival">'+esc(a.estimatedTime||"")
@@ -3486,7 +3492,7 @@ function waveAlertCheck(){
   var nowD=new Date(),mins=nowD.getHours()*60+nowD.getMinutes();
   var band=snap.airport.bands.filter(function(b){
     var p=String(b.start||"").split(":"),st=(+p[0])*60+(+p[1]||0);
-    return ((b.level==="alta"&&num(b.count)>=10)||b.level==="muy_alta"||num(b.count)>=12)&&st>=mins-30&&st<=mins+90;
+    return num(b.count)>=10&&st>=mins-30&&st<=mins+90;
   })[0];
   if(!band)return;
   var z=curZone(),key="fvtc-wave-"+(z?z.id:"")+"-"+iso(nowD.getFullYear(),nowD.getMonth(),nowD.getDate())+"-"+band.start;
@@ -3583,15 +3589,15 @@ function renderDemanda(){
       +(first&&lastBand?' · '+esc(first.start)+'–'+esc(lastBand.end):"")+'</div></div>'
       +(age>=180?'<div class="otherdata reveal">'+tr("dem_stale",{ago:esc(agoTxt(DEMAND_SNAPSHOT.updatedAt))})+'</div>':"")
       +(snap.overallAdvice?'<div class="card demadvice reveal">'+esc(snap.overallAdvice)+'</div>':"")
-      +'<div class="subnav reveal" role="tablist">'
+      +'<div class="subnav subnav3 reveal" role="tablist">'
       +'<button data-act="dem-tab" data-sub="aviones" class="'+(demandTab==="aviones"?"on":"")+'" aria-pressed="'+(demandTab==="aviones")+'">✈️ '+tr("dem_planes")+'</button>'
       +'<button data-act="dem-tab" data-sub="trenes" class="'+(demandTab==="trenes"?"on":"")+'" aria-pressed="'+(demandTab==="trenes")+'">🚆 '+tr("trains_title")+'</button>'
       +'<button data-act="dem-tab" data-sub="trafico" class="'+(demandTab==="trafico"?"on":"")+'" aria-pressed="'+(demandTab==="trafico")+'">🚗 '+tr("dem_traffic")+'</button>'
       +'</div>'
       +(demandTab==="trafico"?trafficCard(z)
         :demandTab==="trenes"
-        ?demandPlaceCard(z.station,tr("dem_trains_sub"),tr("dem_trains_unit"),tr("dem_train_unit"),snap.trains,"🚆",null,null)
-        :demandPlaceCard(z.airport,tr("dem_airport_sub"),tr("dem_flights_unit"),tr("dem_flight_unit"),snap.airport,"✈️",null,null));
+        ?demandPlaceCard(z.station,tr("dem_trains_sub"),tr("dem_trains_unit"),tr("dem_train_unit"),snap.trains,"🚆",null,null,"trains")
+        :demandPlaceCard(z.airport,tr("dem_airport_sub"),tr("dem_flights_unit"),tr("dem_flight_unit"),snap.airport,"✈️",null,null,"flights"));
     return;
   }
   /* Localidad fuera de la foto incrustada: sin franjas y sin inventar
