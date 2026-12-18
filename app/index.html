@@ -1874,7 +1874,8 @@ excel_imported:["Excel importado ✓","Excel imported ✓","Excel importé ✓",
 update_apk:["Actualizar APK", "Update APK", "Mettre à jour l’APK", "Atualizar APK", "Aggiorna APK", "APK aktualisieren", "تحديث APK", "Actualizează APK", "Оновити APK"],
 update_available:["Actualización disponible: v{version}", "Update available: v{version}", "Mise à jour disponible : v{version}", "Atualização disponível: v{version}", "Aggiornamento disponibile: v{version}", "Update verfügbar: v{version}", "تحديث متاح: v{version}", "Actualizare disponibilă: v{version}", "Доступне оновлення: v{version}"],
 update_current:["Versión instalada: v{version}", "Installed version: v{version}", "Version installée : v{version}", "Versão instalada: v{version}", "Versione installata: v{version}", "Installierte Version: v{version}", "الإصدار المثبت: v{version}", "Versiune instalată: v{version}", "Встановлена версія: v{version}"],
-excel_confirm_title:["Revisa antes de importar", "Check before importing", "Vérifie avant d’importer", "Revê antes de importar", "Controlla prima di importare", "Vor dem Import prüfen", "راجع قبل الاستيراد", "Verifică înainte de import", "Перевір перед імпортом"],
+
+  update_notif_body:["Toca para descargar la nueva versión. Tus datos se conservan.","Tap to download the new version. Your data is kept.","Touche pour télécharger la nouvelle version. Tes données sont conservées.","Toca para descarregar a nova versão. Os teus dados ficam guardados.","Tocca per scaricare la nuova versione. I tuoi dati restano.","Tippen, um die neue Version zu laden. Deine Daten bleiben erhalten.","اضغط لتنزيل الإصدار الجديد. بياناتك محفوظة.","Atinge pentru a descărca noua versiune. Datele tale se păstrează.","Торкнися, щоб завантажити нову версію. Твої дані збережуться."],excel_confirm_title:["Revisa antes de importar", "Check before importing", "Vérifie avant d’importer", "Revê antes de importar", "Controlla prima di importare", "Vor dem Import prüfen", "راجع قبل الاستيراد", "Verifică înainte de import", "Перевір перед імпортом"],
 excel_confirm_hint:["«{file}» no se ha podido leer con total seguridad. Esto es lo que entraría; nada se ha guardado todavía.", "“{file}” couldn’t be read with full certainty. This is what would go in; nothing has been saved yet.", "« {file} » n’a pas pu être lu avec une certitude totale. Voici ce qui entrerait ; rien n’a encore été enregistré.", "«{file}» não pôde ser lido com total certeza. Isto é o que entraria; ainda não se guardou nada.", "«{file}» non è stato letto con totale certezza. Questo è ciò che entrerebbe; non è ancora stato salvato nulla.", "„{file}“ konnte nicht mit völliger Sicherheit gelesen werden. Das würde übernommen; noch wurde nichts gespeichert.", "لم تُقرأ «{file}» بيقين كامل. هذا ما سيدخل؛ لم يُحفظ شيء بعد.", "«{file}» nu a putut fi citit cu siguranță totală. Asta ar intra; încă nu s-a salvat nimic.", "«{file}» не вдалося прочитати з повною впевненістю. Ось що зайшло б; ще нічого не збережено."],
 excel_confirm_apply:["Importar así", "Import like this", "Importer ainsi", "Importar assim", "Importa così", "So importieren", "استورد هكذا", "Importă așa", "Імпортувати так"],
 excel_reason_summary_only:["La facturación solo viene en un resumen mensual, sin detalle por días o semanas.", "Billing only comes as a monthly summary, with no daily or weekly detail.", "La facturation ne vient qu’en résumé mensuel, sans détail par jour ou semaine.", "A faturação só vem em resumo mensal, sem detalhe por dias ou semanas.", "La fatturazione viene solo da un riepilogo mensile, senza dettaglio giornaliero o settimanale.", "Die Abrechnung kommt nur als Monatsübersicht, ohne Tages- oder Wochendetail.", "الفوترة تأتي فقط كملخص شهري، دون تفصيل يومي أو أسبوعي.", "Facturarea vine doar ca rezumat lunar, fără detaliu zilnic sau săptămânal.", "Виручка лише у місячному підсумку, без деталізації за днями чи тижнями."],
@@ -2318,7 +2319,7 @@ function checkShortKey(key){
    servidor); con el marcador, demanda usa la foto incrustada y
    clave/prueba avisan sin conexión. */
 var SERVER_API="https://finanzas-vtc-claves.antonio1799lopez.workers.dev";
-var APP_VERSION="1.3.6";
+var APP_VERSION="1.3.7";
 function serverReady(){return SERVER_API.indexOf("TU-SUBDOMINIO")<0;}
 function sha256Hex(txt){
   if(!window.crypto||!crypto.subtle)return Promise.resolve(txt);
@@ -2470,7 +2471,7 @@ function fetchVersionFromServer(){
   var timer=ctrl?setTimeout(function(){ctrl.abort();},9000):null;
   return fetch(SERVER_API+"/v1/version",{signal:ctrl?ctrl.signal:undefined})
     .then(function(r){return r.json();})
-    .then(function(d){if(timer)clearTimeout(timer);return applyUpdateInfo(d);})
+    .then(function(d){if(timer)clearTimeout(timer);var c=applyUpdateInfo(d);updateNotifCheck();return c;})
     .catch(function(){if(timer)clearTimeout(timer);return false;});
 }
 var _updateDlAt=0;
@@ -2484,6 +2485,27 @@ function openUpdateDownload(){
   try{w=window.open(url,"_blank");}catch(e){}
   if(!w)window.location.href=url;
   return true;
+}
+/* Notificación del sistema cuando hay actualización: una sola vez
+   por versión (persistida), sigue el permiso de notificaciones del
+   sistema (no el interruptor de oleadas) y nunca pide permiso de
+   golpe: sin permiso, queda el aviso dentro de la app. Sin push con
+   la app totalmente cerrada: llega al abrir o en la comprobación
+   cada 15 min con la app abierta/en segundo plano reciente. */
+function updateNotifCheck(){
+  if(!UPDATE_INFO||!UPDATE_INFO.latestVersion)return;
+  if(versionCmp(UPDATE_INFO.latestVersion,APP_VERSION)<=0)return;
+  if(typeof isIOS==="function"&&isIOS()&&typeof isStandalonePWA==="function"&&!isStandalonePWA())return;
+  var ver=UPDATE_INFO.latestVersion;
+  try{if(localStorage.getItem("finanzasvtc-update-notified-v1")===ver)return;}catch(e){}
+  var title=tr("update_available",{version:ver})+" · Finanzas VTC";
+  var body=tr("update_notif_body");
+  var url=(typeof isIOS==="function"&&isIOS())
+    ?"https://finanzasvtc.github.io/app/"
+    :(UPDATE_INFO.downloadUrl||"https://finanzasvtc.github.io/");
+  sendLocalNotification(title,body,"fvtc-update-"+ver,url).then(function(sent){
+    if(sent){try{localStorage.setItem("finanzasvtc-update-notified-v1",ver);}catch(e){}}
+  });
 }
 function updateBannerHtml(){
   if(!updateAvailable())return "";
@@ -3267,9 +3289,41 @@ function curTraffic(){
   var z=curZone();if(!z||!TRAFFIC_DATA||!TRAFFIC_DATA.cities)return null;
   return TRAFFIC_DATA.cities[z.id]||null;
 }
-function sendLocalNotification(title,body,key){
-  sendLocalNotification(title,body,key);
+function sendLocalNotification(title,body,key,url){
+  var cap=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
+  if(cap&&cap.schedule){
+    var doSchedule=function(){
+      return cap.schedule({notifications:[{id:Math.abs(key.split("").reduce(function(a,c){return (a*31+c.charCodeAt(0))|0;},7))%1000000000,
+        title:title,body:body,schedule:{at:new Date(Date.now()+1000)},
+        extra:{fvtcUrl:url||""}}]}).then(function(){return true;}).catch(function(){return false;});
+    };
+    if(cap.checkPermissions)return cap.checkPermissions().then(function(res){
+      return (res&&res.display==="granted")?doSchedule():false;
+    }).catch(function(){return false;});
+    return doSchedule();
+  }
+  if("Notification" in window&&Notification.permission==="granted"){
+    if(navigator.serviceWorker&&navigator.serviceWorker.ready){
+      return navigator.serviceWorker.ready.then(function(reg){
+        if(reg.showNotification)return reg.showNotification(title,{body:body,tag:key,icon:"icons/icon-192.png",data:{url:url||"./"}}).then(function(){return true;});
+        var n=new Notification(title,{body:body,tag:key});
+        n.onclick=function(){window.focus();if(url)window.open(url,"_blank");};
+        return true;
+      }).catch(function(){return false;});
+    }
+    try{var n2=new Notification(title,{body:body,tag:key});
+      n2.onclick=function(){window.focus();if(url)window.open(url,"_blank");};
+      return Promise.resolve(true);}catch(e){return Promise.resolve(false);}
+  }
+  return Promise.resolve(false);
 }
+(function updateNotifTap(){
+  var cap=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
+  if(cap&&cap.addListener)cap.addListener("localNotificationActionPerformed",function(ev){
+    var url=ev&&ev.notification&&ev.notification.extra&&ev.notification.extra.fvtcUrl;
+    if(url){if(!openUpdateDownload())window.open(url,"_blank");}
+  });
+})();
 function trafficAlertCheck(){
   if(!isPremium()||!state.settings.notifOleadas)return;
   var t=curTraffic();if(!t||!t.incidents)return;
@@ -3314,16 +3368,7 @@ function waveAlertCheck(){
   try{if(localStorage.getItem(key))return;localStorage.setItem(key,"1");}catch(e){}
   var title="Oleada muy alta de vuelos",body=(z?z.name+" · ":"")+band.start+"–"+band.end+": "+(band.count||"")+" llegadas. Posiciónate antes.";
   toast(title+": "+body,6000);
-  var cap=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
-  if(cap&&cap.schedule){cap.schedule({notifications:[{id:Date.now()%1000000000,title:title,body:body,schedule:{at:new Date(Date.now()+1000)}}]}).catch(function(){});return;}
-  if("Notification" in window&&Notification.permission==="granted"){
-    if(navigator.serviceWorker&&navigator.serviceWorker.ready){
-      navigator.serviceWorker.ready.then(function(reg){
-        if(reg.showNotification)return reg.showNotification(title,{body:body,tag:key,icon:"icons/icon-192.png"});
-        try{new Notification(title,{body:body,tag:key});}catch(e){}
-      }).catch(function(){try{new Notification(title,{body:body,tag:key});}catch(e){}});
-    }else{try{new Notification(title,{body:body,tag:key});}catch(e){}}
-  }
+  sendLocalNotification(title,body,key,"./");
 }
 function enableWaveAlerts(){
   /* Al volver del diálogo de permiso de Android, repintar Demanda
@@ -3357,7 +3402,7 @@ function enableWaveAlerts(){
     Notification.requestPermission().then(function(p){done(p==="granted");}).catch(function(){done(false);});
   else done(!("Notification" in window)||Notification.permission==="granted");
 }
-setInterval(function(){fetchDemandFromServer().then(function(){waveAlertCheck();});fetchTrafficFromServer().then(function(c){trafficAlertCheck();if(c&&demandTab==="trafico"){renderDemanda();observeReveals();}});},15*60*1000);
+setInterval(function(){fetchVersionFromServer();fetchDemandFromServer().then(function(){waveAlertCheck();});fetchTrafficFromServer().then(function(c){trafficAlertCheck();if(c&&demandTab==="trafico"){renderDemanda();observeReveals();}});},15*60*1000);
 function refreshDemand(){
   /* Foto del servidor (cada 30 min); si no hay servidor/conexión,
      se repinta con la última foto conocida. De paso, calendario de
