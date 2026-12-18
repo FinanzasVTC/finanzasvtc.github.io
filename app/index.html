@@ -2319,7 +2319,7 @@ function checkShortKey(key){
    servidor); con el marcador, demanda usa la foto incrustada y
    clave/prueba avisan sin conexión. */
 var SERVER_API="https://finanzas-vtc-claves.antonio1799lopez.workers.dev";
-var APP_VERSION="1.3.8";
+var APP_VERSION="1.3.9";
 function serverReady(){return SERVER_API.indexOf("TU-SUBDOMINIO")<0;}
 function sha256Hex(txt){
   if(!window.crypto||!crypto.subtle)return Promise.resolve(txt);
@@ -2489,22 +2489,55 @@ function openUpdateDownload(){
 /* Notificación del sistema cuando hay actualización: una sola vez
    por versión (persistida), sigue el permiso de notificaciones del
    sistema (no el interruptor de oleadas) y nunca pide permiso de
-   golpe: sin permiso, queda el aviso dentro de la app. Sin push con
-   la app totalmente cerrada: llega al abrir o en la comprobación
-   cada 15 min con la app abierta/en segundo plano reciente. */
+   golpe: sin permiso, queda el aviso dentro de la app. En Android,
+   además, un trabajo periódico nativo (WorkManager, ~1 h con red)
+   comprueba /v1/version con la app cerrada y notifica sin abrirla;
+   la versión notificada se comparte con ese trabajo para no
+   duplicar. Solo una detención forzada desde Ajustes lo para.
+   En iPhone PWA/web no hay push real: llega al abrir o en la
+   comprobación cada 15 min con la app abierta/en segundo plano. */
+function updateCheckPlugin(){
+  return window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.UpdateCheck;
+}
+function scheduleUpdateCheckNative(){
+  var cap=updateCheckPlugin();
+  if(!cap||!cap.schedule)return;
+  try{cap.schedule({version:APP_VERSION,
+    title:tr("update_available",{version:"{version}"}),
+    body:tr("update_notif_body")});}catch(e){}
+}
 function updateNotifCheck(){
   if(!UPDATE_INFO||!UPDATE_INFO.latestVersion)return;
   if(versionCmp(UPDATE_INFO.latestVersion,APP_VERSION)<=0)return;
   if(typeof isIOS==="function"&&isIOS()&&typeof isStandalonePWA==="function"&&!isStandalonePWA())return;
   var ver=UPDATE_INFO.latestVersion;
   try{if(localStorage.getItem("finanzasvtc-update-notified-v1")===ver)return;}catch(e){}
+  var uc=updateCheckPlugin();
+  if(uc&&uc.getState){
+    uc.getState().then(function(st){
+      if(st&&st.notifiedVersion===ver){
+        try{localStorage.setItem("finanzasvtc-update-notified-v1",ver);}catch(e){}
+        return;
+      }
+      updateNotifSend(ver);
+    }).catch(function(){updateNotifSend(ver);});
+    return;
+  }
+  updateNotifSend(ver);
+}
+function updateNotifSend(ver){
+  if(!UPDATE_INFO||UPDATE_INFO.latestVersion!==ver)return;
   var title=tr("update_available",{version:ver})+" · Finanzas VTC";
   var body=tr("update_notif_body");
   var url=(typeof isIOS==="function"&&isIOS())
     ?"https://finanzasvtc.github.io/app/"
     :(UPDATE_INFO.downloadUrl||"https://finanzasvtc.github.io/");
   sendLocalNotification(title,body,"fvtc-update-"+ver,url).then(function(sent){
-    if(sent){try{localStorage.setItem("finanzasvtc-update-notified-v1",ver);}catch(e){}}
+    if(sent){
+      try{localStorage.setItem("finanzasvtc-update-notified-v1",ver);}catch(e){}
+      var uc=updateCheckPlugin();
+      if(uc&&uc.markNotified){try{uc.markNotified({version:ver});}catch(e){}}
+    }
   });
 }
 function updateBannerHtml(){
@@ -5174,7 +5207,7 @@ document.addEventListener("click",function(e){
   }
   else if(act==="set-lang"){
     if(LANGS.some(function(l){return l.code===el.dataset.lang;})){
-      state.settings.idioma=el.dataset.lang;save();renderAll();
+      state.settings.idioma=el.dataset.lang;save();renderAll();scheduleUpdateCheckNative();
       toast(tr("language_changed",{name:curLang().name}));
     }
   }
@@ -7951,6 +7984,7 @@ setTimeout(function(){showIOSInstall(false);},3600);
 
 if(hasAnyData())guardarCopiaAutomatica();
 renderAll();
+scheduleUpdateCheckNative();
 refreshDemand();
 /* Si la prueba caduca con la app abierta, la puerta vuelve sola. */
 setInterval(checkAccess,30000);
