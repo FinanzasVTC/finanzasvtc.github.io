@@ -1231,6 +1231,12 @@ main{max-width:540px;padding:14px 14px 104px}
 .arrivals{gap:5px;margin-top:8px}
 .arrival{padding:4px 8px;font-size:12px}
 .placelink{margin-top:12px}
+.trafrow{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-top:1px solid rgba(148,163,184,.16)}
+.trafrow:first-of-type{border-top:0}
+.trafdot{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;background:rgba(148,163,184,.14)}
+.trafdot.s5{background:rgba(239,68,68,.22)}.trafdot.s4{background:rgba(245,158,11,.22)}.trafdot.s3{background:rgba(245,158,11,.14)}
+.trafmain{flex:1;min-width:0}.traftitle{font-weight:800;font-size:14.5px;line-height:1.35;overflow-wrap:anywhere}
+.trafsub{font-size:12.5px;line-height:1.45;margin-top:2px}
 
 /* año, nivel e idioma */
 .ybar{gap:8px;padding:6px 0}
@@ -1612,6 +1618,22 @@ mes_billing:["Facturación","Billing","Facturation","Faturação","Fatturazione"
 zone_short:["Localidad","Location","Localité","Localidade","Località","Ort","الموقع","Localitate","Місце"],
 level_ach:["Nivel y logros","Level & achievements","Niveau et succès","Nível e conquistas","Livello e traguardi","Level & Erfolge","المستوى والإنجازات","Nivel și realizări","Рівень і досягнення"],
 dem_planes:["Aviones","Planes","Avions","Aviões","Aerei","Flugzeuge","الطائرات","Avioane","Літаки"],
+dem_traffic:["Tráfico","Traffic","Trafic","Trânsito","Traffico","Verkehr","المرور","Trafic","Трафік"],
+traffic_title:["Incidencias de tráfico","Traffic incidents","Incidents de trafic","Incidentes de trânsito","Incidenti di traffico","Verkehrsmeldungen","حوادث المرور","Incidente de trafic","Дорожні інциденти"],
+traffic_sub:["Cierres, accidentes, atascos y obras cerca de {zone}","Closures, accidents, jams and roadworks near {zone}","Fermetures, accidents, bouchons et travaux près de {zone}","Cortes, acidentes, congestionamentos e obras perto de {zone}","Chiusure, incidenti, code e lavori vicino a {zone}","Sperrungen, Unfälle, Staus und Baustellen bei {zone}","إغلاقات وحوادث وازدحام وأشغال قرب {zone}","Închideri, accidente, ambuteiaje și lucrări lângă {zone}","Перекриття, аварії, затори й роботи біля {zone}"],
+traffic_calm:["Sin incidencias relevantes ahora cerca de {zone}.","No relevant incidents near {zone} right now.","Aucun incident important près de {zone} pour l’instant.","Sem incidentes relevantes perto de {zone} agora.","Nessun incidente rilevante vicino a {zone} ora.","Gerade keine wichtigen Meldungen bei {zone}.","لا حوادث مهمة قرب {zone} الآن.","Niciun incident relevant lângă {zone} acum.","Зараз немає важливих інцидентів біля {zone}."],
+traffic_loading:["Cargando incidencias…","Loading incidents…","Chargement des incidents…","A carregar incidentes…","Caricamento incidenti…","Meldungen werden geladen…","جارٍ تحميل الحوادث…","Se încarcă incidentele…","Завантаження інцидентів…"],
+traffic_source:["Incidencias oficiales (DGT / SCT / Gobierno Vasco), actualizadas cada 30 min. No es fluidez calle a calle: si no sale, no significa que no haya tráfico denso.","Official incidents (DGT / SCT / Basque Government), updated every 30 min. Not street-by-street flow: no incident listed does not mean no dense traffic.","Incidents officiels (DGT / SCT / Gouvernement basque), mis à jour toutes les 30 min. Pas de fluidité rue par rue : aucun incident ne veut pas dire trafic fluide.","Incidentes oficiais (DGT / SCT / Governo Basco), atualizados a cada 30 min. Não é fluidez rua a rua: sem incidente não significa sem trânsito denso.","Incidenti ufficiali (DGT / SCT / Governo Basco), aggiornati ogni 30 min. Non è fluidità strada per strada: nessun incidente non significa traffico scorrevole.","Offizielle Meldungen (DGT / SCT / Baskische Regierung), alle 30 Min. aktualisiert. Kein Verkehr Straße für Straße: keine Meldung heißt nicht freier Verkehr.","حوادث رسمية (DGT / SCT / حكومة الباسك)، تُحدّث كل 30 دقيقة. ليست انسيابية شارعًا بشارع: غياب حادث لا يعني غياب الازدحام.","Incidente oficiale (DGT / SCT / Guvernul Basc), actualizate la 30 min. Nu e fluență stradă cu stradă: fără incident nu înseamnă fără trafic dens.","Офіційні інциденти (DGT / SCT / уряд Країни Басків), оновлення кожні 30 хв. Це не потік по вулицях: немає інциденту — не означає немає заторів."],
+traffic_updated:["Actualizado {ago}","Updated {ago}","Mis à jour {ago}","Atualizado {ago}","Aggiornato {ago}","Aktualisiert {ago}","حُدّث {ago}","Actualizat {ago}","Оновлено {ago}"],
+traffic_near:["a {km} km","{km} km away","à {km} km","a {km} km","a {km} km","{km} km entfernt","على بعد {km} كم","la {km} km","за {km} км"],
+traffic_kind_cierre:["Cierre","Closure","Fermeture","Corte","Chiusura","Sperrung","إغلاق","Închidere","Перекриття"],
+traffic_kind_accidente:["Accidente","Accident","Accident","Acidente","Incidente","Unfall","حادث","Accident","Аварія"],
+traffic_kind_atasco:["Tráfico denso","Heavy traffic","Trafic dense","Trânsito denso","Traffico intenso","Dichter Verkehr","ازدحام","Trafic dens","Щільний рух"],
+traffic_kind_carril:["Carril cortado","Lane closed","Voie fermée","Faixa cortada","Corsia chiusa","Spur gesperrt","مسار مغلق","Bandă închisă","Смугу перекрито"],
+traffic_kind_obras:["Obras","Roadworks","Travaux","Obras","Lavori","Baustelle","أشغال","Lucrări","Роботи"],
+traffic_kind_vehiculo:["Vehículo detenido","Stopped vehicle","Véhicule arrêté","Veículo parado","Veicolo fermo","Stehendes Fahrzeug","مركبة متوقفة","Vehicul oprit","Зупинене авто"],
+traffic_kind_meteo:["Meteorología","Weather","Météo","Meteorologia","Meteo","Wetter","طقس","Vreme","Погода"],
+traffic_kind_otro:["Incidencia","Incident","Incident","Incidente","Segnalazione","Meldung","حادث","Incident","Інцидент"],
 plat_section:["Plataformas","Platforms","Plateformes","Plataformas","Piattaforme","Plattformen","المنصات","Platforme","Платформи"],
 prev_month:["Mes anterior","Previous month","Mois précédent","Mês anterior","Mese precedente","Vorheriger Monat","الشهر السابق","Luna anterioară","Попередній місяць"],
 next_month:["Mes siguiente","Next month","Mois suivant","Mês seguinte","Mese successivo","Nächster Monat","الشهر التالي","Luna următoare","Наступний місяць"],
@@ -1989,7 +2011,7 @@ plan_free_feats3:["Transfers privados y extras del mes","Private transfers and m
 plan_prem_feats:["Capturas automáticas de Uber, Bolt y Cabify","Automatic screenshots for Uber, Bolt and Cabify","Captures automatiques Uber, Bolt et Cabify","Capturas automáticas de Uber, Bolt e Cabify","Screenshot automatici di Uber, Bolt e Cabify","Automatische Screenshots für Uber, Bolt und Cabify","لقطات تلقائية لـ Uber وBolt وCabify","Capturi automate Uber, Bolt și Cabify","Автоматичні скриншоти Uber, Bolt і Cabify"],
 plan_prem_feats2:["Importar tu Excel e histórico completo (Año)","Import your Excel and full history (Year)","Importer ton Excel et historique complet (Année)","Importar o teu Excel e histórico completo (Ano)","Importa il tuo Excel e storico completo (Anno)","Excel importieren und komplette Historie (Jahr)","استيراد Excel والسجل الكامل (السنة)","Importă Excelul și istoricul complet (An)","Імпорт Excel і повна історія (Рік)"],
 plan_prem_feats3:["Rendimiento: media diaria y €/km","Performance: daily average and €/km","Performance : moyenne quotidienne et €/km","Desempenho: média diária e €/km","Rendimento: media giornaliera e €/km","Leistung: Tagesdurchschnitt und €/km","الأداء: المعدل اليومي و€/كم","Performanță: medie zilnică și €/km","Результат: середнє за день і €/км"],
-plan_prem_feats4:["Demanda de vuelos y trenes por franjas, en todas las ciudades","Flight and train demand by time band, in every city","Demande de vols et trains par tranches, dans toutes les villes","Procura de voos e comboios por faixas, em todas as cidades","Domanda di voli e treni per fasce, in tutte le città","Flug- und Zug-Nachfrage nach Zeitfenstern, in allen Städten","طلب الرحلات والقطارات حسب الفترات، في كل المدن","Cerere de zboruri și trenuri pe intervale, în toate orașele","Попит на рейси й потяги за смугами, в усіх містах"],
+plan_prem_feats4:["Demanda de vuelos, trenes y tráfico por ciudad","Flight, train and traffic demand by city","Demande de vols et trains par tranches, dans toutes les villes","Procura de voos e comboios por faixas, em todas as cidades","Domanda di voli e treni per fasce, in tutte le città","Flug- und Zug-Nachfrage nach Zeitfenstern, in allen Städten","طلب الرحلات والقطارات حسب الفترات، في كل المدن","Cerere de zboruri și trenuri pe intervale, în toate orașele","Попит на рейси й потяги за смугами, в усіх містах"],
 plan_locked_title:["Esto es del Plan Premium","This is Premium","C’est dans le Plan Premium","Isto é do Plano Premium","Questo è del Piano Premium","Das gehört zu Premium","هذا من الخطة المميزة","Asta e în Planul Premium","Це у плані Premium"],
 plan_locked_shots:["Las capturas automáticas leen tu foto de Uber, Bolt o Cabify y guardan los importes solas. Con el Básico puedes meterlos a mano.","Automatic screenshots read your Uber, Bolt or Cabify photo and save the amounts by themselves. On Basic you can enter them by hand.","Les captures automatiques lisent ta photo Uber, Bolt ou Cabify et enregistrent les montants toutes seules. En Basique, tu peux les saisir à la main.","As capturas automáticas leem a tua foto de Uber, Bolt ou Cabify e guardam os valores sozinhas. No Básico podes metê-los à mão.","Gli screenshot automatici leggono la tua foto di Uber, Bolt o Cabify e salvano gli importi da soli. Con il Base puoi inserirli a mano.","Automatische Screenshots lesen dein Uber-, Bolt- oder Cabify-Foto und speichern die Beträge selbst. Im Basis-Plan geht es von Hand.","اللقطات التلقائية تقرأ صورتك من Uber أو Bolt أو Cabify وتحفظ المبالغ وحدها. في الأساسية يمكنك إدخالها يدوياً.","Capturile automate citesc poza ta Uber, Bolt sau Cabify și salvează sumele singure. În planul de bază le poți introduce manual.","Автоматичні скриншоти читають твоє фото Uber, Bolt чи Cabify і самі зберігають суми. У базовому плані можна вручну."],
 plan_locked_excel:["Importar tu Excel de golpe, con todos tus meses, es Premium. Con el Básico puedes meter cada mes a mano.","Importing your whole Excel with every month is Premium. On Basic you can enter each month by hand.","Importer tout ton Excel avec tous tes mois, c’est Premium. En Basique, tu peux saisir chaque mois à la main.","Importar o teu Excel inteiro, com todos os meses, é Premium. No Básico podes meter cada mês à mão.","Importare tutto il tuo Excel con tutti i mesi è Premium. Con il Base puoi inserire ogni mese a mano.","Dein ganzes Excel mit allen Monaten zu importieren ist Premium. Im Basis-Plan geht jeder Monat von Hand.","استيراد ملف Excel كاملاً بكل أشهرك من المميزة. في الأساسية يمكنك إدخال كل شهر يدوياً.","Importarea întregului Excel cu toate lunile e Premium. În planul de bază poți introduce fiecare lună manual.","Імпорт усього Excel з усіма місяцями — це Premium. У базовому плані кожен місяць можна вручну."],
@@ -1997,7 +2019,7 @@ plan_locked_year:["El resumen del Año y el histórico completo son Premium. Tus
 plan_locked_perf:["La media diaria y los €/km son Premium.","The daily average and €/km are Premium.","La moyenne quotidienne et les €/km sont Premium.","A média diária e os €/km são Premium.","La media giornaliera e gli €/km sono Premium.","Tagesdurchschnitt und €/km sind Premium.","المعدل اليومي و€/كم من المميزة.","Media zilnică și €/km sunt Premium.","Середнє за день і €/км — це Premium."],
 plan_locked_trains:["Los trenes por franjas son Premium, igual que los vuelos: en el Básico la Demanda está bloqueada.","Trains by time band are Premium, just like flights: on Basic, Demand is locked.","Les trains par tranches sont Premium, comme les vols : en Basique, la Demande est bloquée.","Os comboios por faixas são Premium, tal como os voos: no Básico, a Procura está bloqueada.","I treni per fasce sono Premium, come i voli: nel Base la Domanda è bloccata.","Züge nach Zeitfenstern sind Premium, genau wie Flüge: Im Basis-Plan ist die Nachfrage gesperrt.","القطارات حسب الفترات من المميزة، مثل الرحلات: في الأساسية الطلب مقفل.","Trenurile pe intervale sunt Premium, la fel ca zborurile: în planul de bază, Cererea e blocată.","Потяги за смугами — Premium, як і рейси: у базовому плані Попит заблоковано."],
 plan_locked_demand:["Los vuelos y los trenes por franjas son Premium: oleadas del aeropuerto, llegadas de trenes y la hora para posicionarte, en todas las ciudades.","Flights and trains by time band are Premium: airport waves, train arrivals and when to position yourself, in every city.","Les vols et trains par tranches sont Premium : vagues de l’aéroport, arrivées de trains et heure pour te placer, dans toutes les villes.","Os voos e comboios por faixas são Premium: vagas do aeroporto, chegadas de comboios e a hora para te posicionares, em todas as cidades.","Voli e treni per fasce sono Premium: ondate dell’aeroporto, arrivi dei treni e ora per posizionarti, in tutte le città.","Flüge und Züge nach Zeitfenstern sind Premium: Flughafen-Wellen, Zugankünfte und die Zeit zum Positionieren, in allen Städten.","الرحلات والقطارات حسب الفترات من المميزة: موجات المطار ووصول القطارات ووقت التمركز، في كل المدن.","Zborurile și trenurile pe intervale sunt Premium: valuri la aeroport, sosiri de trenuri și ora de poziționare, în toate orașele.","Рейси й потяги за смугами — Premium: хвилі аеропорту, прибуття потягів і час зайняти позицію, в усіх містах."],
-plan_locked_demand_short:["Vuelos y trenes por franjas","Flights and trains by time band","Vols et trains par tranches","Voos e comboios por faixas","Voli e treni per fasce","Flüge und Züge nach Zeitfenstern","الرحلات والقطارات حسب الفترات","Zboruri și trenuri pe intervale","Рейси й потяги за смугами"],
+plan_locked_demand_short:["Vuelos, trenes y tráfico por ciudad","Flights, trains and traffic by city","Vols et trains par tranches","Voos e comboios por faixas","Voli e treni per fasce","Flüge und Züge nach Zeitfenstern","الرحلات والقطارات حسب الفترات","Zboruri și trenuri pe intervale","Рейси й потяги за смугами"],
 plan_locked_cities:["La Demanda de vuelos y trenes es Premium en todas las ciudades, también en la tuya.","Flight and train Demand is Premium in every city, including yours.","La Demande de vols et trains est Premium dans toutes les villes, y compris la tienne.","A Procura de voos e comboios é Premium em todas as cidades, também na tua.","La Domanda di voli e treni è Premium in tutte le città, anche la tua.","Die Flug- und Zug-Nachfrage ist in allen Städten Premium, auch in deiner.","طلب الرحلات والقطارات من المميزة في كل المدن، بما فيها مدينتك.","Cererea de zboruri și trenuri e Premium în toate orașele, inclusiv al tău.","Попит на рейси й потяги — Premium в усіх містах, зокрема у твоєму."],
 plan_locked_months:["Con el Básico ves el mes actual y el anterior. El histórico completo es Premium, y tus datos siguen guardados.","On Basic you see the current and previous month. Full history is Premium, and your data stays saved.","En Basique, tu vois le mois actuel et le précédent. L’historique complet est Premium, et tes données restent enregistrées.","No Básico vês o mês atual e o anterior. O histórico completo é Premium, e os teus dados ficam guardados.","Con il Base vedi il mese attuale e il precedente. Lo storico completo è Premium e i tuoi dati restano salvati.","Im Basis-Plan siehst du aktuellen und letzten Monat. Die komplette Historie ist Premium, deine Daten bleiben gespeichert.","في الأساسية ترى الشهر الحالي والسابق. السجل الكامل من المميزة وبياناتك تبقى محفوظة.","În planul de bază vezi luna curentă și anterioară. Istoricul complet e Premium, iar datele tale rămân salvate.","У базовому плані видно поточний і попередній місяць. Повна історія — Premium, а дані збережено."],
 plan_have_key:["Ya pagué: activar con mi clave","I already paid: activate with my key","J’ai déjà payé : activer avec ma clé","Já paguei: ativar com a minha chave","Ho già pagato: attiva con la mia chiave","Schon gezahlt: mit Schlüssel aktivieren","دفعت بالفعل: التفعيل بمفتاحي","Am plătit deja: activează cu cheia mea","Вже оплатив: активувати ключем"],
@@ -2060,7 +2082,7 @@ where_detail:["{count} {unit} · {start}–{end} · {level}","{count} {unit} · 
 where_position_at:["Posiciónate a las {time}","Position yourself at {time}","Place-toi à {time}","Posiciona-te às {time}","Posizionati alle {time}","Positioniere dich um {time}","تمركز في {time}","Poziționează-te la {time}","Стань о {time}"],
 where_no_data:["Sin oleadas comprobadas ahora en {zone}: espera y revisa Demanda en un rato.","No checked waves right now in {zone}: wait and check Demand again shortly.","Aucune vague vérifiée pour l’instant à {zone} : attends et revérifie Demande bientôt.","Sem vagas verificadas agora em {zone}: espera e revê a Procura daqui a pouco.","Nessuna ondata verificata ora a {zone}: aspetta e ricontrolla Domanda tra poco.","Gerade keine geprüften Wellen in {zone}: warte und prüfe Nachfrage gleich noch einmal.","لا موجات مؤكدة الآن في {zone}: انتظر وراجع الطلب بعد قليل.","Fără valuri verificate acum în {zone}: așteaptă și verifică din nou Cererea în scurt timp.","Зараз немає перевірених хвиль у {zone}: зачекай і перевір Попит трохи згодом."],
 where_stale:["La foto de demanda es de {ago} y puede haber cambiado: no te muevas solo por esto.","The demand snapshot is from {ago} and may have changed: do not move on this alone.","La photo de demande date de {ago} et a pu changer : ne bouge pas que pour ça.","A foto de procura é de {ago} e pode ter mudado: não te mexas só por isto.","La foto della domanda è di {ago} e potrebbe essere cambiata: non muoverti solo per questo.","Die Nachfrage-Aufnahme ist von {ago} und kann sich geändert haben: fahr nicht nur deswegen los.","صورة الطلب من {ago} وقد تكون تغيّرت: لا تتحرك لهذا وحده.","Fotografia cererii este de {ago} și se poate fi schimbat: nu te mișca doar pentru asta.","Знімок попиту від {ago} і міг змінитися: не їдь лише через це."],
-where_no_traffic:["Solo vuelos y trenes de tu ciudad; sin datos de tráfico.","Only flights and trains in your city; no traffic data.","Seulement vols et trains de ta ville ; sans données de trafic.","Só voos e comboios da tua cidade; sem dados de trânsito.","Solo voli e treni della tua città; senza dati sul traffico.","Nur Flüge und Züge deiner Stadt; keine Verkehrsdaten.","فقط رحلات وقطارات مدينتك؛ دون بيانات مرور.","Doar zboruri și trenuri din orașul tău; fără date de trafic.","Лише рейси й потяги твого міста; без даних про трафік."],
+where_no_traffic:["Vuelos y trenes de tu ciudad; el tráfico va en Demanda → Tráfico.","Only flights and trains in your city; no traffic data.","Seulement vols et trains de ta ville ; sans données de trafic.","Só voos e comboios da tua cidade; sem dados de trânsito.","Solo voli e treni della tua città; senza dati sul traffico.","Nur Flüge und Züge deiner Stadt; keine Verkehrsdaten.","فقط رحلات وقطارات مدينتك؛ دون بيانات مرور.","Doar zboruri și trenuri din orașul tău; fără date de trafic.","Лише рейси й потяги твого міста; без даних про трафік."],
 where_view_demand:["Ver Demanda","View Demand","Voir Demande","Ver Procura","Vedi Domanda","Nachfrage ansehen","عرض الطلب","Vezi Cererea","Дивитися Попит"]
 
 
@@ -2296,7 +2318,7 @@ function checkShortKey(key){
    servidor); con el marcador, demanda usa la foto incrustada y
    clave/prueba avisan sin conexión. */
 var SERVER_API="https://finanzas-vtc-claves.antonio1799lopez.workers.dev";
-var APP_VERSION="1.3.5";
+var APP_VERSION="1.3.6";
 function serverReady(){return SERVER_API.indexOf("TU-SUBDOMINIO")<0;}
 function sha256Hex(txt){
   if(!window.crypto||!crypto.subtle)return Promise.resolve(txt);
@@ -3215,6 +3237,70 @@ function demandLevelTxt(lvl){
   return tr(lvl==="high"?"wave_high":lvl==="med"?"wave_med":lvl==="low"?"wave_low":lvl==="none"?"wave_none":"wave_unknown");
 }
 
+
+/* Tráfico por ciudad (Premium): incidencias oficiales del servidor
+   (DGT/SCT/Gobierno Vasco vía NAP, foto cada 30 min). Cacheado en el
+   móvil; avisos solo de algo gordo y nuevo (cierre/accidente/atasco)
+   con el mismo interruptor que las oleadas. Sin push con la app
+   cerrada del todo: se comprueba al abrir y cada 15 min abierta. */
+var TRAFFIC_DATA=null;
+function applyTrafficData(data){
+  if(!data||!data.cities)return false;
+  if(TRAFFIC_DATA&&data.updatedAt&&new Date(data.updatedAt)<=new Date(TRAFFIC_DATA.updatedAt))return false;
+  TRAFFIC_DATA=data;
+  try{localStorage.setItem("finanzasvtc-trafico-v1",JSON.stringify(data));}catch(e){}
+  return true;
+}
+(function loadCachedTraffic(){
+  try{applyTrafficData(JSON.parse(localStorage.getItem("finanzasvtc-trafico-v1")||"null"));}catch(e){}
+})();
+function fetchTrafficFromServer(){
+  if(!serverReady())return Promise.resolve(false);
+  var ctrl=("AbortController" in window)?new AbortController():null;
+  var timer=ctrl?setTimeout(function(){ctrl.abort();},15000):null;
+  return fetch(SERVER_API+"/v1/traffic",{signal:ctrl?ctrl.signal:undefined})
+    .then(function(r){return r.json();})
+    .then(function(d){if(timer)clearTimeout(timer);return applyTrafficData(d);})
+    .catch(function(){if(timer)clearTimeout(timer);return false;});
+}
+function curTraffic(){
+  var z=curZone();if(!z||!TRAFFIC_DATA||!TRAFFIC_DATA.cities)return null;
+  return TRAFFIC_DATA.cities[z.id]||null;
+}
+function sendLocalNotification(title,body,key){
+  sendLocalNotification(title,body,key);
+}
+function trafficAlertCheck(){
+  if(!isPremium()||!state.settings.notifOleadas)return;
+  var t=curTraffic();if(!t||!t.incidents)return;
+  var z=curZone();
+  var inc=t.incidents.filter(function(i){return i.alert;})[0];
+  if(!inc)return;
+  var key="fvtc-traf-"+(z?z.id:"")+"-"+inc.id;
+  try{if(localStorage.getItem(key))return;localStorage.setItem(key,"1");}catch(e){}
+  var title=tr("traffic_kind_"+(inc.kind||"otro"))+(inc.road?" · "+inc.road:"");
+  var body=(z?z.name+" · ":"")+(inc.place||"")+(inc.km!=null?" · km "+inc.km:"");
+  sendLocalNotification(title,body,key);
+}
+function trafficCard(z){
+  var t=curTraffic();
+  var head='<section class="card reveal" aria-label="'+esc(tr("traffic_title"))+'">'
+    +'<div class="placehead"><span class="placeic" aria-hidden="true">🚗</span>'
+    +'<div class="placemain"><h3 class="placetitle">'+esc(tr("traffic_title"))+'</h3>'
+    +'<div class="placesub">'+esc(tr("traffic_sub",{zone:z.name}))+'</div></div></div>';
+  if(!t)return head+'<div class="bandnote" style="font-size:14px;line-height:1.6">'+esc(tr("traffic_loading"))+'</div></section>';
+  var icons={cierre:"⛔",accidente:"💥",atasco:"🚦",carril:"🚧",obras:"🏗️",vehiculo:"🛑",meteo:"🌧️",otro:"⚠️"};
+  var rows=(t.incidents&&t.incidents.length)?t.incidents.slice(0,20).map(function(i){
+    var sub=[i.place,i.km!=null?"km "+i.km:"",i.distanceKm!=null?tr("traffic_near",{km:Math.round(i.distanceKm)}):""].filter(Boolean).join(" · ");
+    return '<div class="trafrow"><span class="trafdot s'+(i.score||1)+'" aria-hidden="true">'+(icons[i.kind]||icons.otro)+'</span>'
+      +'<div class="trafmain"><div class="traftitle">'+esc(tr("traffic_kind_"+(i.kind||"otro")))+(i.road?" · "+esc(i.road):"")+'</div>'
+      +(sub?'<div class="trafsub mut">'+esc(sub)+'</div>':"")+'</div></div>';
+  }).join(""):'<div class="bandnote" style="font-size:14.5px;line-height:1.6">✅ '+esc(tr("traffic_calm",{zone:z.name}))+'</div>';
+  var upd=t.updatedAt||TRAFFIC_DATA.updatedAt;
+  return head+rows
+    +'<p class="hint" style="margin-top:12px">'+esc(tr("traffic_source"))+'<br>'
+    +esc(tr("traffic_updated",{ago:agoTxt(upd)}))+'</p></section>';
+}
 function waveAlertCheck(){
   if(!isPremium()||!state.settings.notifOleadas)return;
   var snap=curSnapshot();if(!snap||!snap.airport||!snap.airport.bands)return;
@@ -3271,7 +3357,7 @@ function enableWaveAlerts(){
     Notification.requestPermission().then(function(p){done(p==="granted");}).catch(function(){done(false);});
   else done(!("Notification" in window)||Notification.permission==="granted");
 }
-setInterval(function(){fetchDemandFromServer().then(function(){waveAlertCheck();});},15*60*1000);
+setInterval(function(){fetchDemandFromServer().then(function(){waveAlertCheck();});fetchTrafficFromServer().then(function(c){trafficAlertCheck();if(c&&demandTab==="trafico"){renderDemanda();observeReveals();}});},15*60*1000);
 function refreshDemand(){
   /* Foto del servidor (cada 30 min); si no hay servidor/conexión,
      se repinta con la última foto conocida. De paso, calendario de
@@ -3279,6 +3365,9 @@ function refreshDemand(){
   renderInicio();renderDemanda();observeReveals();
   fetchDemandFromServer().then(function(changed){
     waveAlertCheck();if(changed){renderInicio();renderDemanda();observeReveals();}
+  });
+  fetchTrafficFromServer().then(function(changed){
+    trafficAlertCheck();if(changed&&demandTab==="trafico"){renderDemanda();observeReveals();}
   });
   fetchEventsFromServer().then(function(changed){
     if(changed){renderRendimiento();observeReveals();}
@@ -3300,7 +3389,7 @@ function renderDemanda(){
   var z=curZone(),lvl=demandLevel();
   var head='<div class="card zonerow reveal">'+zonePicker()+'</div>'
     +whereNowButton()
-    +(state.settings.notifOleadas?'':'<div class="card reveal wavealert"><b>🔔 Avisos de oleada muy alta</b><div class="small mut" style="margin:6px 0 10px;line-height:1.5">Aviso dentro de la app y notificación del móvil cuando la app está abierta o en segundo plano reciente. Sin servidor push, con la app cerrada del todo no se puede garantizar.</div><button class="btn ghostb" data-act="wave-alerts">'+(state.settings.notifOleadas?'Avisos activados ✓':'Activar avisos')+'</button></div>');
+    +(state.settings.notifOleadas?'':'<div class="card reveal wavealert"><b>🔔 Avisos de oleada y tráfico grave</b><div class="small mut" style="margin:6px 0 10px;line-height:1.5">Aviso dentro de la app y notificación del móvil cuando la app está abierta o en segundo plano reciente. Sin servidor push, con la app cerrada del todo no se puede garantizar.</div><button class="btn ghostb" data-act="wave-alerts">'+(state.settings.notifOleadas?'Avisos activados ✓':'Activar avisos')+'</button></div>');
   if(!z){
     el.innerHTML=head+'<div class="card reveal"><div class="empty">'+tr("demand_no_zone")+'</div></div>'
       +'<div class="note reveal">'+tr("demand_honest")+'</div>';
@@ -3327,8 +3416,10 @@ function renderDemanda(){
       +'<div class="subnav reveal" role="tablist">'
       +'<button data-act="dem-tab" data-sub="aviones" class="'+(demandTab==="aviones"?"on":"")+'" aria-pressed="'+(demandTab==="aviones")+'">✈️ '+tr("dem_planes")+'</button>'
       +'<button data-act="dem-tab" data-sub="trenes" class="'+(demandTab==="trenes"?"on":"")+'" aria-pressed="'+(demandTab==="trenes")+'">🚆 '+tr("trains_title")+'</button>'
+      +'<button data-act="dem-tab" data-sub="trafico" class="'+(demandTab==="trafico"?"on":"")+'" aria-pressed="'+(demandTab==="trafico")+'">🚗 '+tr("dem_traffic")+'</button>'
       +'</div>'
-      +(demandTab==="trenes"
+      +(demandTab==="trafico"?trafficCard(z)
+        :demandTab==="trenes"
         ?demandPlaceCard(z.station,tr("dem_trains_sub"),tr("dem_trains_unit"),tr("dem_train_unit"),snap.trains,"🚆",null,null)
         :demandPlaceCard(z.airport,tr("dem_airport_sub"),tr("dem_flights_unit"),tr("dem_flight_unit"),snap.airport,"✈️",null,null));
     return;
@@ -4718,7 +4809,7 @@ document.addEventListener("click",function(e){
   else if(act==="mes-sub"){showView(el.dataset.sub==="rend"?"rendimiento":"semanas");}
   else if(act==="mas-go"){showView(el.dataset.sub);}
   else if(act==="mas-back"){showView("mas");}
-  else if(act==="dem-tab"){demandTab=el.dataset.sub==="trenes"?"trenes":"aviones";renderDemanda();observeReveals();}
+  else if(act==="dem-tab"){demandTab=["trenes","trafico"].indexOf(el.dataset.sub)>=0?el.dataset.sub:"aviones";renderDemanda();observeReveals();if(demandTab==="trafico")fetchTrafficFromServer().then(function(c){trafficAlertCheck();if(c){renderDemanda();observeReveals();}});}
   else if(act==="toggle-modo"){state.settings.modo=state.settings.modo==="light"?"dark":"light";save();renderAll();}
   else if(act==="week"){selWeek=+el.dataset.i;var _w=weeksOf(curY,curM)[selWeek];if(_w&&(selDay<_w.start||selDay>_w.end))selDay=_w.start;renderSemanas();observeReveals();}
   else if(act==="set-entrada"){
