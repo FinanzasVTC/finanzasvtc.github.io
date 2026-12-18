@@ -418,6 +418,48 @@ h1 .accent{background:linear-gradient(92deg,#2ee06f,#8dffb8 55%,#7cc4ff);-webkit
 .sticky{background:rgba(8,11,14,.82);backdrop-filter:blur(14px);border-top:1px solid var(--stroke)}
 @media(max-width:700px){section{padding:46px 0 60px}.hero{padding:36px 0 60px}h1{font-size:clamp(2.15rem,10vw,2.9rem)}.feat{padding:20px}.dl-row .dl-btn{min-height:56px}}
 [dir="rtl"] .feat li::before{order:0}
+
+/* ===== Scroll limpio: sin secciones ni tarjetas solapadas =====
+   El héroe ya no queda fijo detrás, las hojas no se deslizan unas
+   sobre otras y las tarjetas de beneficios no se apilan en mazo. */
+.hero{position:relative;top:0!important;z-index:auto}
+.sheet,.strip{margin-top:0}
+.benefit{position:relative;top:auto;transform:none!important;filter:none!important;will-change:auto}
+[data-parallax]{transform:none!important;opacity:1!important}
+html.js .reveal{transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:0s}
+html.js .reveal.in{transform:none}
+/* Final de página: que la barra inferior fija nunca tape las letras */
+body{padding-bottom:calc(150px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.final{padding-bottom:72px}
+.final h2{line-height:1.16;padding-bottom:.08em}
+footer{padding:26px 0 34px;line-height:1.65}
+
+/* ===== Menos ruido: premium pero limpio ===== */
+body{background:#07090c}
+section{padding:72px 0 88px}
+.hero{background:radial-gradient(560px 360px at 85% -8%,rgba(46,224,111,.13),transparent 62%),linear-gradient(180deg,#050708,#0b0e11 82%)}
+h1 .accent{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--green)}
+.eyebrow{padding:0;border:0;background:none}
+.founder-pill{background:rgba(46,224,111,.07);border-color:rgba(46,224,111,.25)}
+.trust span,.plat-chips span{background:transparent;border-color:rgba(255,255,255,.08);color:var(--muted);font-weight:600}
+.plat-chips i{width:8px;height:8px}
+.btn-primary{box-shadow:0 10px 24px rgba(46,224,111,.2)}
+.phone{box-shadow:0 28px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
+.bubble{animation:none;box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.b-cabify{box-shadow:0 12px 26px rgba(0,0,0,.45)}
+.strip{background:transparent;border-block:1px solid rgba(255,255,255,.06);padding:18px 0;-webkit-mask-image:none;mask-image:none}
+.strip-track{animation:none;width:auto;justify-content:center}
+.strip-group[aria-hidden="true"]{display:none}
+.strip-group{flex-wrap:wrap;justify-content:center;white-space:normal;padding-right:0;row-gap:8px}
+.benefit,.feat,.calc-card,.step,.compare-card,details{background:#11161c;border-color:rgba(255,255,255,.07);box-shadow:none}
+.feat::before{height:3px;opacity:.75}
+.city-chips span{background:transparent;border-color:rgba(124,196,255,.22)}
+.price-card{background:#0d1512;border-color:rgba(46,224,111,.3);box-shadow:none}
+.price-card::after,.price-card::before{display:none}
+.final{background:#07090c}
+.sheet{border-radius:0;box-shadow:none}
+.progress{background:transparent}
+@media(max-width:700px){section{padding:52px 0 64px}.hero{padding:40px 0 56px}}
 </style>
 </head>
 <body>
