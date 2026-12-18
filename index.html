@@ -65,8 +65,6 @@ html.js .reveal.in{opacity:1;transform:none}
 .hero-copy>*:nth-child(7){animation-delay:.58s}
 .hero-copy>*:nth-child(8){animation-delay:.66s}
 @keyframes riseIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-.founder-pill{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;background:rgba(46,224,111,.12);border:1px solid rgba(46,224,111,.38);color:#b9ffd2;border-radius:999px;padding:8px 14px;font-weight:800;font-size:.86rem}
-.founder-pill b{color:#fff}
 .hero h1{font-size:clamp(2.45rem,10.5vw,4.6rem);font-weight:800;margin:22px 0 18px}
 .hero h1 .accent{background:linear-gradient(92deg,var(--green),#9dffc4);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero h1 .dim{color:var(--faint)}
@@ -281,15 +279,15 @@ html.js .sticky.show{transform:none}
 }
 
 /* LANGUAGE PACK — premium glass selector */
-.lang-bar{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));inset-inline-end:16px;z-index:80;animation:langIn .9s var(--ease) .35s both}
+.lang-bar{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:14px;z-index:80;animation:langIn .9s var(--ease) .35s both}
 @keyframes langIn{from{opacity:0;transform:translateY(-18px)}to{opacity:1;transform:none}}
-.lang-btn{position:relative;display:block;width:56px;height:42px;padding:0;border-radius:13px;background:none;border:1px solid rgba(255,255,255,.38);box-shadow:0 12px 28px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);transition:transform .25s var(--ease),border-color .25s ease,box-shadow .25s ease}
-.lang-flag{display:block;width:100%;height:100%;border-radius:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,0,0,.18)}
-.lang-btn:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.7);box-shadow:0 16px 34px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.lang-btn{position:relative;display:block;width:40px;height:30px;padding:0;border-radius:9px;background:none;border:1px solid rgba(255,255,255,.28);box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2);transition:transform .25s var(--ease),border-color .25s ease,box-shadow .25s ease}
+.lang-flag{display:block;width:100%;height:100%;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,0,0,.18)}
+.lang-btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.55);box-shadow:0 8px 20px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)}
 .lang-btn:active{transform:scale(.96)}
 .lang-btn:focus-visible,.lang-opt:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(46,224,111,.55),0 12px 28px rgba(0,0,0,.5)}
-.lang-chev-badge{position:absolute;bottom:-7px;inset-inline-end:-7px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#10161c;border:1px solid rgba(255,255,255,.35);color:var(--ink);box-shadow:0 6px 14px rgba(0,0,0,.5)}
-.lang-chev{width:11px;height:11px;transition:transform .4s var(--ease)}
+.lang-chev-badge{position:absolute;bottom:-5px;inset-inline-end:-5px;display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#10161c;border:1px solid rgba(255,255,255,.35);color:var(--ink);box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.lang-chev{width:9px;height:9px;transition:transform .4s var(--ease)}
 .lang-bar.open .lang-chev{transform:rotate(180deg)}
 .lang-bar.open .lang-btn{border-color:rgba(46,224,111,.75)}
 .lang-menu[hidden]{display:none}
@@ -322,7 +320,7 @@ html.js .sticky.show{transform:none}
 .lang-check{position:absolute;top:7px;inset-inline-end:7px;display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--green);color:#04150a;opacity:0;transform:scale(.4);transition:opacity .25s ease,transform .35s cubic-bezier(.34,1.56,.64,1)}
 .lang-check svg{width:11px;height:11px}
 .lang-opt.active .lang-check{opacity:1;transform:scale(1)}
-@media(max-width:420px){.lang-btn{width:52px;height:39px}.lang-menu{padding:16px}.lang-opt{gap:8px;padding:9px}.lang-chip{width:38px}}
+@media(max-width:420px){.lang-btn{width:38px;height:29px}.lang-menu{padding:16px}.lang-opt{gap:8px;padding:9px}.lang-chip{width:38px}}
 @media(prefers-reduced-motion:reduce){.lang-bar{animation:none}.lang-btn,.lang-chev,.lang-menu,.lang-opt,.lang-check{transition:none}.lang-opt{opacity:1;transform:none}}
 .hero{padding-top:82px}
 [dir="rtl"] .progress i{transform-origin:100% 50%}
@@ -364,7 +362,6 @@ h2{font-size:clamp(2rem,6.4vw,3.2rem);max-width:16ch}
 .lead{font-size:1.08rem}
 /* Hero */
 .hero{padding:64px 0 96px;background:radial-gradient(640px 420px at 88% -6%,rgba(46,224,111,.26),transparent 62%),radial-gradient(560px 460px at -12% 36%,rgba(183,140,255,.2),transparent 62%),radial-gradient(460px 340px at 55% 112%,rgba(255,154,61,.13),transparent 60%),linear-gradient(180deg,#04060a,#0b0e11 80%)}
-.founder-pill{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px 14px;border-radius:999px;border:1px solid rgba(46,224,111,.4);background:rgba(46,224,111,.1);color:#c9f7d8;font-size:.86rem;font-weight:700}
 h1{font-size:clamp(2.5rem,7.2vw,4.3rem);margin:20px 0 16px}
 h1 .accent{background:linear-gradient(92deg,#2ee06f,#8dffb8 55%,#7cc4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero-sub{font-size:1.13rem;color:#c3cec7;max-width:54ch}
@@ -376,8 +373,8 @@ h1 .accent{background:linear-gradient(92deg,#2ee06f,#8dffb8 55%,#7cc4ff);-webkit
 .dl-row .dl-btn{min-height:56px;font-size:1rem}
 .trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .trust span{padding:7px 12px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.045);font-size:.84rem;font-weight:700;color:#c9f7d8}
-.plat-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.plat-chips span{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:999px;font-weight:800;font-size:.9rem;border:1px solid var(--stroke);background:rgba(255,255,255,.04)}
+.plat-chips{display:flex;flex-wrap:nowrap;gap:6px;margin-top:18px}
+.plat-chips span{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;font-weight:800;font-size:.86rem;white-space:nowrap;min-width:0;border:1px solid var(--stroke);background:rgba(255,255,255,.04)}
 .plat-chips i{width:10px;height:10px;border-radius:50%;flex:0 0 auto}
 .pc-uber i{background:#fff}.pc-bolt i{background:#22b877}.pc-cabify i{background:#ab8df7}.pc-trans i{background:#f07d2e}
 .phone{box-shadow:0 40px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.1),0 0 90px rgba(46,224,111,.16)}
@@ -440,9 +437,9 @@ section{padding:72px 0 88px}
 .hero{background:radial-gradient(560px 360px at 85% -8%,rgba(46,224,111,.13),transparent 62%),linear-gradient(180deg,#050708,#0b0e11 82%)}
 h1 .accent{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--green)}
 .eyebrow{padding:0;border:0;background:none}
-.founder-pill{background:rgba(46,224,111,.07);border-color:rgba(46,224,111,.25)}
 .trust span,.plat-chips span{background:transparent;border-color:rgba(255,255,255,.08);color:var(--muted);font-weight:600}
 .plat-chips i{width:8px;height:8px}
+@media(max-width:430px){.plat-chips{gap:5px}.plat-chips span{gap:5px;padding:6px 8px;font-size:.76rem}.plat-chips i{width:7px;height:7px}}
 .btn-primary{box-shadow:0 10px 24px rgba(46,224,111,.2)}
 .phone{box-shadow:0 28px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08)}
 .bubble{animation:none;box-shadow:0 12px 26px rgba(0,0,0,.45)}
@@ -485,7 +482,6 @@ h1 .accent{background:none;-webkit-background-clip:initial;background-clip:initi
 <header class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy" data-parallax="0.08" data-fade="1">
-      <span class="founder-pill">Prueba Premium 7 días gratis · <b>Premium fundador, primeros 10</b></span>
       <h1 data-i18n-html="h1">Sabe cuánto vas a cobrar <span class="accent">de verdad</span> este mes. <span class="dim">Sin Excel.</span></h1>
       <p class="hero-sub" data-i18n-html="heroSub">Finanzas VTC convierte tu facturación de <strong>Uber, Bolt, Cabify y transfers privados</strong> en la cifra que importa: tu comisión, tu líquido a percibir y tu total del mes. En el móvil, en el coche, de un vistazo.</p>
       <div class="plat-chips" aria-hidden="true"><span class="pc-uber"><i></i>Uber</span><span class="pc-bolt"><i></i>Bolt</span><span class="pc-cabify"><i></i>Cabify</span><span class="pc-trans"><i></i>Transfers</span></div>
@@ -867,7 +863,6 @@ h1 .accent{background:none;-webkit-background-clip:initial;background-clip:initi
   "¿Puedo cambiar el aspecto?":["Can I change the look?","Je peux changer l'aspect ?","Posso mudar o aspeto?","Posso cambiare l'aspetto?","Kann ich das Aussehen ändern?","هل يمكنني تغيير المظهر؟","Pot schimba aspectul?","Чи можу я змінити вигляд?"],
   "Sí: temas para la tarjeta principal y modo claro u oscuro, para verla bien de día y de noche en el coche.":["Yes: themes for the main card and light or dark mode, to see it well day and night in the car.","Oui : des thèmes pour la carte principale et un mode clair ou sombre, pour bien la voir de jour comme de nuit dans la voiture.","Sim: temas para o cartão principal e modo claro ou escuro, para a veres bem de dia e de noite no carro.","Sì: temi per la scheda principale e modalità chiara o scura, per vederla bene di giorno e di notte in auto.","Ja: Designs für die Hauptkarte und Hell- oder Dunkelmodus, damit du sie tagsüber und nachts im Auto gut siehst.","نعم: سمات للبطاقة الرئيسية ووضع فاتح أو داكن، لتراها جيدًا نهارًا وليلًا في السيارة.","Da: teme pentru cardul principal și mod luminos sau întunecat, ca s-o vezi bine ziua și noaptea în mașină.","Так: теми для головної картки та світлий або темний режим, щоб добре бачити вдень і вночі в авто."],
   "Finanzas VTC · Para conductores VTC asalariados en España · Tus datos, solo en tu móvil":["Finanzas VTC · For employed VTC drivers in Spain · Your data, only on your phone","Finanzas VTC · Pour les chauffeurs VTC salariés en Espagne · Tes données, uniquement sur ton téléphone","Finanzas VTC · Para motoristas VTC assalariados em Espanha · Os teus dados, só no teu telemóvel","Finanzas VTC · Per autisti VTC dipendenti in Spagna · I tuoi dati, solo sul tuo telefono","Finanzas VTC · Für angestellte VTC-Fahrer in Spanien · Deine Daten, nur auf deinem Handy","Finanzas VTC · للسائقين الموظفين في إسبانيا · بياناتك على هاتفك فقط","Finanzas VTC · Pentru șoferi VTC angajați în Spania · Datele tale, doar pe telefonul tău","Finanzas VTC · Для найманих водіїв VTC в Іспанії · Твої дані, лише на твоєму телефоні"],
-  "Premium fundador, primeros 10":["Founder Premium, first 10", "Premium fondateur, 10 premiers", "Premium fundador, primeiros 10", "Premium fondatore, primi 10", "Gründer-Premium, erste 10", "Premium للمؤسس، أول 10", "Premium de fondator, primii 10", "Premium засновника, перші 10"],
   "Premium · pago único":["Premium · one-time payment", "Premium · paiement unique", "Premium · pagamento único", "Premium · pagamento unico", "Premium · Einmalzahlung", "Premium · دفعة واحدة", "Premium · plată unică", "Premium · одноразова оплата"],
   "Empezar gratis":["Start for free", "Commencer gratuitement", "Começar grátis", "Inizia gratis", "Kostenlos starten", "ابدأ مجانًا", "Începe gratuit", "Почати безкоштовно"],
   "Descargar para Android":["Download for Android", "Télécharger pour Android", "Transferir para Android", "Scarica per Android", "Für Android herunterladen", "تنزيل لأندرويد", "Descarcă pentru Android", "Завантажити для Android"],
@@ -885,7 +880,6 @@ h1 .accent{background:none;-webkit-background-clip:initial;background-clip:initi
   "¿Cómo funciona la prueba Premium de 7 días?":["How does the 7-day Premium trial work?", "Comment fonctionne l'essai Premium de 7 jours ?", "Como funciona o teste Premium de 7 dias?", "Come funziona la prova Premium di 7 giorni?", "Wie funktioniert der 7-tägige Premium-Test?", "كيف تعمل تجربة Premium لمدة 7 أيام؟", "Cum funcționează proba Premium de 7 zile?", "Як працює пробний Premium на 7 днів?"],
   "€/km y resumen del año de un vistazo.":["€/km and year summary at a glance.", "€/km et résumé de l'année en un coup d'œil.", "€/km e resumo do ano num olhar.", "€/km e riepilogo dell'anno a colpo d'occhio.", "€/km und Jahresübersicht auf einen Blick.", "€/كم وملخص السنة في لمحة.", "€/km și rezumatul anului dintr-o privire.", "€/км і підсумок року одним поглядом."],
   "Premium fundador · primeros 10":["Founder Premium · first 10", "Premium fondateur · 10 premiers", "Premium fundador · primeiros 10", "Premium fondatore · primi 10", "Gründer-Premium · erste 10", "Premium للمؤسس · أول 10", "Premium de fondator · primii 10", "Premium засновника · перші 10"],
-  "Prueba Premium 7 días gratis ·":["Free 7-day Premium trial ·", "Essai Premium gratuit de 7 jours ·", "Teste Premium grátis de 7 dias ·", "Prova Premium gratuita di 7 giorni ·", "7 Tage Premium kostenlos testen ·", "تجربة Premium مجانية لمدة 7 أيام ·", "Probă Premium gratuită de 7 zile ·", "Безкоштовний пробний Premium на 7 днів ·"],
   "Prueba Premium completa 7 días gratis. Después, pago único: 14,99 € para los 10 primeros y 19,99 € después, IVA incluido. Sin suscripción.":["Try Premium in full, free for 7 days. Then a one-time payment: €14.99 for the first 10 and €19.99 after that, VAT included. No subscription.", "Essaie Premium complet, gratuitement, pendant 7 jours. Ensuite, paiement unique : 14,99 € pour les 10 premiers et 19,99 € après, TVA incluse. Sans abonnement.", "Experimenta o Premium completo, grátis, durante 7 dias. Depois, pagamento único: 14,99 € para os primeiros 10 e 19,99 € depois, IVA incluído. Sem subscrição.", "Prova Premium completo, gratis, per 7 giorni. Poi pagamento unico: 14,99 € per i primi 10 e 19,99 € dopo, IVA inclusa. Nessun abbonamento.", "Teste Premium 7 Tage lang komplett kostenlos. Danach Einmalzahlung: 14,99 € für die ersten 10 und 19,99 € danach, inkl. MwSt. Kein Abo.", "جرّب Premium كاملًا مجانًا لمدة 7 أيام. بعد ذلك دفعة واحدة: 14,99 € لأول 10 و19,99 € بعد ذلك، شامل ضريبة القيمة المضافة. بدون اشتراك.", "Încearcă Premium complet, gratuit, timp de 7 zile. Apoi plată unică: 14,99 € pentru primii 10 și 19,99 € după, TVA inclus. Fără abonament.", "Спробуй Premium повністю, безкоштовно, протягом 7 днів. Далі одноразова оплата: 14,99 € для перших 10 і 19,99 € після, з ПДВ. Без підписки."],
   "Si te convence, pago seguro en Gumroad y te enviamos tu clave corta de 6 dígitos.":["If it convinces you, secure payment on Gumroad and we send you your short 6-digit key.", "Si elle te convainc, paiement sécurisé sur Gumroad et nous t'envoyons ta clé courte de 6 chiffres.", "Se te convencer, pagamento seguro no Gumroad e enviamos-te a tua chave curta de 6 dígitos.", "Se ti convince, pagamento sicuro su Gumroad e ti inviamo la tua chiave corta di 6 cifre.", "Wenn sie dich überzeugt, sichere Zahlung über Gumroad und wir senden dir deinen kurzen 6-stelligen Schlüssel.", "إذا أقنعك، دفع آمن عبر Gumroad ونرسل لك مفتاحك القصير المكوّن من 6 أرقام.", "Dacă te convinge, plată sigură pe Gumroad și îți trimitem cheia scurtă de 6 cifre.", "Якщо переконає, безпечна оплата через Gumroad, і ми надішлемо тобі короткий 6-значний ключ."],
   "Sin suscripción":["No subscription", "Sans abonnement", "Sem subscrição", "Nessun abbonamento", "Kein Abo", "بدون اشتراك", "Fără abonament", "Без підписки"],
