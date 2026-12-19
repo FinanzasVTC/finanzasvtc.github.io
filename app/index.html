@@ -2399,7 +2399,7 @@ function checkShortKey(key){
    servidor); con el marcador, demanda usa la foto incrustada y
    clave/prueba avisan sin conexión. */
 var SERVER_API="https://finanzas-vtc-claves.antonio1799lopez.workers.dev";
-var APP_VERSION="1.4.6";
+var APP_VERSION="1.4.7";
 function serverReady(){return SERVER_API.indexOf("TU-SUBDOMINIO")<0;}
 function sha256Hex(txt){
   if(!window.crypto||!crypto.subtle)return Promise.resolve(txt);
@@ -4355,10 +4355,11 @@ function renderAno(){
     return;
   }
   var years=yearsWithData();
-  if(years.length&&years.indexOf(anoY)<0)anoY=years.indexOf(curY)>=0?curY:years[years.length-1];
-  if(!years.length)anoY=curY;
+  var defY=now.getFullYear();
+  if(years.length&&years.indexOf(anoY)<0)anoY=years.indexOf(defY)>=0?defY:years[years.length-1];
+  if(!years.length)anoY=defY;
   var yearChips='<div class="chips reveal" role="tablist" aria-label="'+esc(tr("year_field"))+'">'
-    +(years.length?years:[curY]).map(function(y){
+    +(years.length?years:[defY]).map(function(y){
       return '<button class="chip'+(y===anoY?" on":"")+'" data-act="sel-year" data-y="'+y+'" aria-pressed="'+(y===anoY)+'">'+y+'</button>';
     }).join("")+'</div>';
   var rows=[],maxFact=0,sumFact=0,sumNeto=0,sumCom=0,sumSueldo=0,mesesConDatos=0;
@@ -4997,7 +4998,7 @@ document.getElementById("nextM").addEventListener("click",function(){
   curY=y;curM=m;selWeek=0;selDay=(curY===now.getFullYear()&&curM===now.getMonth())?now.getDate():1;renderAll();
 });
 document.getElementById("tabbar").addEventListener("click",function(e){
-  var tab=e.target.closest(".tab");if(tab)showView(tab.dataset.v);
+  var tab=e.target.closest(".tab");if(tab){if(tab.dataset.v==="ano")anoY=null;showView(tab.dataset.v);}
 });
 
 /* Campo rápido de sueldo en Año: guarda en Ajustes y el neto de los
