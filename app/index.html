@@ -2389,7 +2389,7 @@ function checkShortKey(key){
    servidor); con el marcador, demanda usa la foto incrustada y
    clave/prueba avisan sin conexión. */
 var SERVER_API="https://finanzas-vtc-claves.antonio1799lopez.workers.dev";
-var APP_VERSION="1.4.5";
+var APP_VERSION="1.4.6";
 function serverReady(){return SERVER_API.indexOf("TU-SUBDOMINIO")<0;}
 function sha256Hex(txt){
   if(!window.crypto||!crypto.subtle)return Promise.resolve(txt);
@@ -2929,32 +2929,22 @@ function setWeekPlatTotal(mo,y,m,w,pid,total){
   mo.weeks[w.key][pid]=out;
   return weekPlatData(mo,y,m,w,pid);
 }
-/* Editar desde DIARIO: el día manda y la semana deriva. Si la
-   semana traía un resto semanal sin desglosar (total metido en
-   semanal) y este día estaba a cero, lo metido en el día sale de
-   ese resto: es el desglose del total, no facturación nueva, así
-   no se duplica. Corregir un día que ya tenía importe sí mueve el
-   total de la semana en la diferencia. */
+/* Editar desde DIARIO: lo metido en un día SUMA siempre en su
+   semana y en el mes. Nunca se resta del resto semanal: si la
+   semana ya traía importe metido en semanal, el día nuevo es
+   facturación nueva encima (bug v1.4.5: meter el día 18 con la
+   semana ya empezada en semanal no movía ningún total porque el
+   importe se absorbía en silencio). Corregir un día mueve el
+   total en la diferencia; para ajustar un total semanal cerrado
+   se edita desde semanal, que es donde manda el total. */
 function setDayPlatValue(mo,y,m,day,pid,values){
   if(!mo.daily)mo.daily={};
-  if(!mo.weeks)mo.weeks={};
   var dk=iso(y,m,day),w=weeksOf(y,m)[weekOfDay(y,m,day)-1];
-  var old=dailyData(mo,dk,pid),rem=weekData(mo,w.key,pid);
   var nuevo={fact:cents2(Math.max(0,num(values&&values.fact))),
     efec:cents2(Math.max(0,num(values&&values.efec))),
     prop:cents2(Math.max(0,num(values&&values.prop)))};
-  var tocaResto=false;
-  ["fact","efec","prop"].forEach(function(k){
-    if(old[k]===0&&nuevo[k]>0&&rem[k]>0){
-      rem[k]=cents2(Math.max(0,rem[k]-nuevo[k]));tocaResto=true;
-    }
-  });
   if(!mo.daily[dk])mo.daily[dk]={};
   mo.daily[dk][pid]=nuevo;
-  if(tocaResto){
-    if(!mo.weeks[w.key])mo.weeks[w.key]={};
-    mo.weeks[w.key][pid]=rem;
-  }
   return weekPlatData(mo,y,m,w,pid);
 }
 /* Los transfers privados cuentan DENTRO de la semana de su fecha (la
@@ -7108,8 +7098,8 @@ function saveReview(){
       if(!/^\d{4}-\d{2}-\d{2}$/.test(e.fecha||""))return;
       var ppd=e.fecha.split("-"),mod=getMonth(+ppd[0],+ppd[1]-1);
       var prevd=dailyData(mod,e.fecha,e.plat);
-      /* Día a cero con resto semanal sin desglosar: la captura es
-         el desglose de ese total, no suma otra vez (setDayPlatValue). */
+      /* Captura de un día: suma en su semana y en el mes, igual
+         que meterlo a mano en diario (setDayPlatValue). */
       setDayPlatValue(mod,+ppd[0],+ppd[1]-1,+ppd[2],e.plat,
         {fact:num(prevd.fact)+num(e.fact),efec:num(prevd.efec)+num(e.efec),
          prop:num(prevd.prop)+num(e.prop)});
