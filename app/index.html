@@ -1693,7 +1693,7 @@ refund:["Reembolso de lavado","Wash refund","Remboursement de lavage","Reembolso
 cash_transfers:["Efectivo de transfers","Cash from transfers","Espèces des transferts","Numerário dos transfers","Contanti dei transfer","Bargeld aus Transfers","نقد من التحويلات","Numerar din transferuri","Готівка з трансферів"],
 month_km:["Kilómetros del mes","Kilometres this month","Kilomètres du mois","Quilómetros do mês","Chilometri del mese","Kilometer des Monats","كيلومترات الشهر","Kilometri luna aceasta","Кілометри за місяць"],
 fuel:["Combustible / carga","Fuel / charging","Carburant / recharge","Combustível / carregamento","Carburante / ricarica","Kraftstoff / Laden","الوقود / الشحن","Combustibil / încărcare","Пальне / зарядка"],
-edit_extras_btn:["Editar extras y kilómetros","Edit extras and kilometres","Modifier extras et kilomètres","Editar extras e quilómetros","Modifica extra e chilometri","Extras und Kilometer bearbeiten","تعديل الإضافات والكيلومترات","Editează extra și kilometrii","Редагувати додаткове та кілометри"],
+edit_extras_btn:["Editar extras","Edit extras","Modifier les extras","Editar extras","Modifica extra","Extras bearbeiten","تعديل الإضافات","Editează extra","Редагувати додаткове"],
 delete_transfer:["Borrar transfer","Delete transfer","Supprimer le transfert","Apagar transfer","Elimina transfer","Transfer löschen","حذف التحويل","Șterge transferul","Видалити трансфер"],
 daily_avg:["Media diaria","Daily average","Moyenne quotidienne","Média diária","Media giornaliera","Tagesdurchschnitt","المتوسط اليومي","Media zilnică","Середнє за день"],
 proj_title:["Proyección de cierre","Closing projection","Projection de clôture","Projeção de fecho","Proiezione di chiusura","Abschlussprognose","توقع الإغلاق","Proiecție de închidere","Прогноз закриття"],
@@ -2382,7 +2382,7 @@ function checkShortKey(key){
    servidor); con el marcador, demanda usa la foto incrustada y
    clave/prueba avisan sin conexión. */
 var SERVER_API="https://finanzas-vtc-claves.antonio1799lopez.workers.dev";
-var APP_VERSION="1.5.1";
+var APP_VERSION="1.5.2";
 function serverReady(){return SERVER_API.indexOf("TU-SUBDOMINIO")<0;}
 function sha256Hex(txt){
   if(!window.crypto||!crypto.subtle)return Promise.resolve(txt);
@@ -3872,7 +3872,9 @@ function renderInicio(){
     +'<div class="rowline"><span class="mut">'+tr("prop_trans_title")+'</span><span class="v pos">'+fmt(t.propTrans)+'</span></div>'
     +(t.propTransIndiv>0?'<div class="rowline"><span class="mut">'+tr("loose_trans_tips")+'</span><span class="v pos">'+fmt(t.propTransIndiv)+'</span></div>':'')
     +'<div class="rowline"><span class="mut"><b>'+tr("total_tips")+'</b></span><span class="v pos">'+fmt(t.prop)+'</span></div>'
-    +'<div class="rowline"><span class="mut">'+tr("washes_promos_refunds")+'</span><span class="v pos">'+fmt(num(t.extras.lavados)+num(t.extras.promociones)+num(t.extras.reembolsos))+'</span></div>'
+    +'<div class="rowline"><span class="mut">'+tr("washes")+'</span><span class="v pos">'+fmt(num(t.extras.lavados))+'</span></div>'
+    +'<div class="rowline"><span class="mut">'+tr("promos")+'</span><span class="v pos">'+fmt(num(t.extras.promociones))+'</span></div>'
+    +'<div class="rowline"><span class="mut">'+tr("refund")+'</span><span class="v pos">'+fmt(num(t.extras.reembolsos))+'</span></div>'
     +'<div class="rowline"><span class="mut">'+tr("sanction")+'</span><span class="v '+(num(t.extras.sancion)>0?"neg":num(t.extras.sancion)<0?"pos":"")+'">'+(num(t.extras.sancion)<0?"+":"−")+fmt(Math.abs(num(t.extras.sancion)))+'</span></div>'
     +'<div class="rowline"><span><b>'+tr("total_commission")+'</b></span><span class="v '+(t.comTotal>=0?"pos":"neg")+'">'+fmt(t.comTotal)+'</span></div>'
     +'</div>'
