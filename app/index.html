@@ -176,6 +176,10 @@ label.btn{cursor:pointer;text-align:center}
 .rowline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
 .rowline:last-child{border-bottom:0}
 .rowline .v{font-weight:800;white-space:nowrap}
+.comm-box{border:1px solid var(--line);border-radius:14px;padding:2px 12px;margin:10px 0;background:rgba(255,255,255,.02)}
+.comm-box .rowline{padding:9px 0}
+.comm-total{border:1.5px solid var(--green);border-radius:14px;padding:4px 12px;margin-top:12px;background:rgba(74,222,128,.08)}
+.comm-total .rowline{border-bottom:0;font-size:17px;padding:12px 0}
 .titem{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
 .titem:last-child{border-bottom:0}
 .titem .grow{flex:1;min-width:0}
@@ -1676,6 +1680,9 @@ total_tips:["Total propinas","Total tips","Total des pourboires","Total de gorje
 washes_promos_refunds:["Lavados + promociones + reembolsos","Washes + promotions + refunds","Lavages + promotions + remboursements","Lavagens + promoções + reembolsos","Lavaggi + promozioni + rimborsi","Wäschen + Aktionen + Erstattungen","الغسيل + العروض + المبالغ المستردة","Spălări + promoții + rambursări","Мийки + акції + відшкодування"],
 sanction:["Sanción","Penalty","Sanction","Sanção","Sanzione","Strafe","العقوبة","Sancțiune","Штраф"],
 total_commission:["Comisión total","Total commission","Commission totale","Comissão total","Commissione totale","Provision gesamt","مجموع العمولة","Comision total","Загальна комісія"],
+plats_settings:["Plataformas","Platforms","Plateformes","Plataformas","Piattaforme","Plattformen","المنصات","Platforme","Платформи"],
+activate_plat:["Activar {name}","Enable {name}","Activer {name}","Ativar {name}","Attiva {name}","{name} aktivieren","تفعيل {name}","Activează {name}","Увімкнути {name}"],
+plats_note:["Apaga las que no uses para quitar ruido de las pantallas. No se borra nada: los datos ya metidos siguen sumando en tus cálculos.","Turn off the ones you don't use to declutter your screens. Nothing is deleted: existing data still counts in your calculations.","Désactive celles que tu n'utilises pas pour alléger tes écrans. Rien n'est effacé : les données existantes comptent toujours.","Desliga as que não usas para limpar os ecrãs. Nada é apagado: os dados existentes continuam a contar.","Spegni quelle che non usi per alleggerire le schermate. Nulla viene cancellato: i dati esistenti contano ancora.","Schalte die aus, die du nicht nutzt. Nichts wird gelöscht: vorhandene Daten zählen weiter.","أوقف ما لا تستخدمه لتخفيف الشاشات. لا يُحذف شيء: البيانات الموجودة ما زالت تُحسب.","Oprește-le pe cele nefolosite ca să cureți ecranele. Nu se șterge nimic: datele existente contează în continuare.","Вимкни ті, якими не користуєшся. Нічого не видаляється: наявні дані й далі рахуються."],
 week:["Semana","Week","Semaine","Semana","Settimana","Woche","الأسبوع","Săptămâna","Тиждень"],
 weeks_of_month:["Semanas de {month}","Weeks in {month}","Semaines de {month}","Semanas de {month}","Settimane di {month}","Wochen: {month}","أسابيع {month}","Săptămânile din {month}","Тижні: {month}"],
 week_pick_hint:["Toca una fila del calendario para elegir la semana.","Tap a calendar row to pick the week.","Touche une ligne du calendrier pour choisir la semaine.","Toca numa linha do calendário para escolher a semana.","Tocca una riga del calendario per scegliere la settimana.","Tippe auf eine Kalenderzeile, um die Woche zu wählen.","اضغط على صف في التقويم لاختيار الأسبوع.","Atinge un rând din calendar ca să alegi săptămâna.","Торкнися рядка календаря, щоб вибрати тиждень."],
@@ -2197,7 +2204,7 @@ function contratoMes(mo){
   });
   return out;
 }
-function defaultState(){return {settings:{nombre:"",objetivo:4000,porcentaje:40,sueldo:0,modo:"dark",tema:"verde",sinEfectivo:false,idioma:"es",entrada:"semanal",zona:"alicante",plan:"gratis",trialEndsAt:0,trialUsed:false,zonaElegida:false,perfilListo:false,notifOleadas:false,jornadaKm:false,combustible:false,propietario:false},months:{}};}
+function defaultState(){return {settings:{nombre:"",objetivo:4000,porcentaje:40,sueldo:0,modo:"dark",tema:"verde",sinEfectivo:false,idioma:"es",entrada:"semanal",zona:"alicante",plan:"gratis",trialEndsAt:0,trialUsed:false,zonaElegida:false,perfilListo:false,notifOleadas:false,jornadaKm:false,combustible:false,propietario:false,plats:{uber:true,bolt:true,cabify:true,trans:true}},months:{}};}
 var state=defaultState();var hadStoredState=false;
 try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);
   if(p&&p.settings&&p.months){hadStoredState=true;state=p;state.settings=Object.assign(defaultState().settings,p.settings);
@@ -2213,6 +2220,8 @@ try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);
     state.settings.trialUsed=!!p.settings.trialUsed;
     state.settings.propietario=!!p.settings.propietario;
     state.settings.jornadaKm=!!p.settings.jornadaKm;
+    state.settings.plats=Object.assign({uber:true,bolt:true,cabify:true,trans:true},(p.settings.plats&&typeof p.settings.plats==="object")?p.settings.plats:{});
+    PLATS.forEach(function(pl){state.settings.plats[pl.id]=state.settings.plats[pl.id]!==false;});
     /* Jornada: apagada por defecto para compradores/prueba; el
        propietario la tenía encendida, así que si su estado guardado
        aún no trae el ajuste, nace encendida para él. Si la apagó a
@@ -2341,6 +2350,8 @@ function isPremium(){return state.settings.plan==="premium"||trialActive();}
    que active la jornada no ve ni botón ni mensaje WhatsApp. */
 function esPropietario(){return !!state.settings.propietario;}
 function jornadaActiva(){return !!state.settings.jornadaKm;}
+function platActiva(id){return !state.settings.plats||state.settings.plats[id]!==false;}
+function platsVisibles(){return PLATS.filter(function(pl){return platActiva(pl.id);});}
 function combustibleActivo(){return !!state.settings.combustible;}
 function jornadaWhatsApp(){return esPropietario();}
 /* Claves cortas de 6 dígitos (pedido de Antonio: nada de claves
@@ -2385,7 +2396,7 @@ function checkShortKey(key){
    servidor); con el marcador, demanda usa la foto incrustada y
    clave/prueba avisan sin conexión. */
 var SERVER_API="https://finanzas-vtc-claves.antonio1799lopez.workers.dev";
-var APP_VERSION="1.5.2";
+var APP_VERSION="1.5.3";
 function serverReady(){return SERVER_API.indexOf("TU-SUBDOMINIO")<0;}
 function sha256Hex(txt){
   if(!window.crypto||!crypto.subtle)return Promise.resolve(txt);
@@ -3862,26 +3873,30 @@ function renderInicio(){
   var pct=obj>0?Math.min(100,t.fact/obj*100):0;
   var falta=Math.max(0,obj-t.fact);
   var split="",lbl="";
-  PLATS.forEach(function(p){
+  platsVisibles().forEach(function(p){
     var w=t.fact>0?t.plat[p.id].fact/t.fact*100:0;
     if(w>0)split+='<i style="width:'+w+'%;background:'+p.color+'"></i>';
     lbl+='<span><span class="dot" style="background:'+p.color+'"></span>'+(p.id==="trans"?tr("transfers_name"):p.name)+' <b>'+(t.fact>0?Math.round(w):0)+' %</b></span>';
   });
-  var cards=PLATS.map(function(p){return platCard(p,t.plat[p.id],"goto-semanas");}).join("");
+  var cards=platsVisibles().map(function(p){return platCard(p,t.plat[p.id],"goto-semanas");}).join("");
   var comision='<div class="card"><h3 style="font-size:16px;margin-bottom:6px">'+tr("how_commission")+'</h3>'
     +'<div class="rowline"><span class="mut">'+tr("excess")+'</span><span class="v">'+fmt(t.exceso)+'</span></div>'
     +'<div class="rowline"><span class="mut">'+tr("productivity",{pct:fmt0(t.porcentaje)})+'</span><span class="v pos">'+fmt(t.comProd)+'</span></div>'
-    +'<div class="rowline"><span class="mut">'+tr("plat_tips")+'</span><span class="v pos">'+fmt(t.propPlat)+'</span></div>'
-    +'<div class="rowline"><span class="mut">'+tr("prop_trans_title")+'</span><span class="v pos">'+fmt(t.propTrans)+'</span></div>'
-    +(t.propTransIndiv>0?'<div class="rowline"><span class="mut">'+tr("loose_trans_tips")+'</span><span class="v pos">'+fmt(t.propTransIndiv)+'</span></div>':'')
+    +'<div class="comm-box">'
+    +'<div class="rowline"><span class="mut">'+tr("plat_tips")+'</span><span class="v">'+fmt(t.propPlat)+'</span></div>'
+    +(platActiva("trans")?'<div class="rowline"><span class="mut">'+tr("prop_trans_title")+'</span><span class="v">'+fmt(t.propTrans)+'</span></div>':'')
+    +(t.propTransIndiv>0?'<div class="rowline"><span class="mut">'+tr("loose_trans_tips")+'</span><span class="v">'+fmt(t.propTransIndiv)+'</span></div>':'')
     +'<div class="rowline"><span class="mut"><b>'+tr("total_tips")+'</b></span><span class="v pos">'+fmt(t.prop)+'</span></div>'
+    +'</div>'
+    +'<div class="comm-box">'
     +'<div class="rowline"><span class="mut">'+tr("washes")+'</span><span class="v pos">'+fmt(num(t.extras.lavados))+'</span></div>'
     +'<div class="rowline"><span class="mut">'+tr("promos")+'</span><span class="v pos">'+fmt(num(t.extras.promociones))+'</span></div>'
     +'<div class="rowline"><span class="mut">'+tr("refund")+'</span><span class="v pos">'+fmt(num(t.extras.reembolsos))+'</span></div>'
-    +'<div class="rowline"><span class="mut">'+tr("sanction")+'</span><span class="v '+(num(t.extras.sancion)>0?"neg":num(t.extras.sancion)<0?"pos":"")+'">'+(num(t.extras.sancion)<0?"+":"−")+fmt(Math.abs(num(t.extras.sancion)))+'</span></div>'
-    +'<div class="rowline"><span><b>'+tr("total_commission")+'</b></span><span class="v '+(t.comTotal>=0?"pos":"neg")+'">'+fmt(t.comTotal)+'</span></div>'
+    +'<div class="rowline"><span class="mut">'+tr("sanction")+'</span><span class="v pos">'+(num(t.extras.sancion)<0?"+":"−")+fmt(Math.abs(num(t.extras.sancion)))+'</span></div>'
     +'</div>'
-    +((s.sinEfectivo||t.propTrans>0||t.propTransIndiv>0)?'<div style="height:14px"></div>'+propTransCard(t):"");
+    +'<div class="comm-total"><div class="rowline"><span><b>'+tr("total_commission")+'</b></span><span class="v '+(t.comTotal>=0?"pos":"neg")+'">'+fmt(t.comTotal)+'</span></div></div>'
+    +'</div>'
+    +((platActiva("trans")&&(s.sinEfectivo||t.propTrans>0||t.propTransIndiv>0))?'<div style="height:14px"></div>'+propTransCard(t):"");
   /* Inicio sin ruido: el estado del plan vive en Más/Ajustes y la
      oleada en Demanda; aquí manda la facturación, el ritmo del
      objetivo en cuadrados y el botón de dónde ponerse. */
@@ -3947,12 +3962,12 @@ function transfersExtrasHtml(mo,t,weekCtx){
   var tlist=weekCtx?transferListHtml(mo,weekCtx.list,"no_transfers_week"):transferListHtml(mo);
   var nList=weekCtx?weekCtx.list.length:(mo.transfers||[]).length;
   var ex=t.extras;
-  return fold(weekCtx?weekCtx.title:tr("private_transfers"),
+  return (platActiva("trans")?fold(weekCtx?weekCtx.title:tr("private_transfers"),
       fmt(weekCtx?weekCtx.data.fact:t.plat.trans.fact),
       '<button class="btn transbtn" data-act="add-transfer">'+tr("add_transfer_btn")+'</button>'
       +(nList?'<div class="small mut" style="margin-top:10px">'+tr("tap_transfer_edit")+'</div>':'')
       +'<div style="height:12px"></div><div class="tlist">'+tlist+'</div>'
-      +'<div style="height:14px"></div>'+propTransCard(t))
+      +'<div style="height:14px"></div>'+propTransCard(t)):"")
     +fold(tr("month_extras"),"",
       '<div class="card">'
     +'<div class="rowline"><span class="mut">'+tr("washes")+'</span><span class="v">'+fmt(num(ex.lavados))+'</span></div>'
@@ -4027,7 +4042,7 @@ function renderDiario(calHtml){
   if(selDay>last)selDay=last;if(selDay<1)selDay=1;
   var dateKey=iso(curY,curM,selDay);
   var esHoy=(curY===now.getFullYear()&&curM===now.getMonth()&&selDay===now.getDate());
-  var cards=["uber","bolt","cabify"].map(function(pid){
+  var cards=["uber","bolt","cabify"].filter(platActiva).map(function(pid){
     var pl=PLATS.filter(function(x){return x.id===pid;})[0];
     return platCard(pl,dailyData(mo,dateKey,pid),"edit-plat");
   }).join("");
@@ -4037,7 +4052,7 @@ function renderDiario(calHtml){
     +'<div class="daybilledline reveal">'+tr("billed_day",{date:selDay+" "+MESES_C[curM]})+': <b class="pos">'+fmt(dayFactTotal(mo,dateKey))+'</b>'
     +' · '+tr("tap_platform_day")+'</div>'
     +weekSummaryCard(curY,curM,weekOfDay(curY,curM,selDay)-1)
-    +'<div class="grid2">'+cards+platCard(PLATS[3],t.plat.trans,"add-transfer")+'</div>'
+    +'<div class="grid2">'+cards+(platActiva("trans")?platCard(PLATS[3],t.plat.trans,"add-transfer"):"")+'</div>'
     +'<button class="btn reveal" data-act="edit-day-complete">'+tr("day_complete")+'</button>'
     +transfersExtrasHtml(mo,t);
 }
@@ -4070,7 +4085,7 @@ function renderSemanasWeekly(){
       +'<span class="a">'+(wkTotals[i].fact>0?fmt(wkTotals[i].fact):"—")+'</span></button>';
   }).join("");
   var wkPicker=mesCalendarHtml(mo,"semanal",'<div class="wkamtrows">'+wkRows+'</div>');
-  var cards=["uber","bolt","cabify"].map(function(pid){
+  var cards=["uber","bolt","cabify"].filter(platActiva).map(function(pid){
     var p=PLATS.filter(function(x){return x.id===pid;})[0];
     return platCard(p,weekPlatData(mo,curY,curM,w,pid),"edit-plat");
   }).join("");
@@ -4089,12 +4104,12 @@ function renderSemanasWeekly(){
     +'<div class="rowline wkhead" style="padding-top:2px">'
     +'<span class="wklbl">'+tr("billed_week",{n:selWeek+1,label:w.label})+'</span><span class="v pos">'+fmt(wkFact)+'</span></div>'
     +'<div class="rowline"><span class="mut wklbl">'+tr("plat_section")+'</span><span class="v">'+fmt(wkPlat)+'</span></div>'
-    +'<div class="rowline" style="border:0"><span class="mut wklbl">'+tr("private_transfers")+' ('+wkTrans.n+')</span><span class="v" style="color:var(--orange)">'+fmt(wkTrans.fact)+'</span></div>'
+    +(platActiva("trans")?'<div class="rowline" style="border:0"><span class="mut wklbl">'+tr("private_transfers")+' ('+wkTrans.n+')</span><span class="v" style="color:var(--orange)">'+fmt(wkTrans.fact)+'</span></div>':'')
     +'<div class="small mut" style="margin-top:12px;font-weight:700">'+tr("week_summary")+'</div>'
     +weekSummaryTiles(resumenSemana(curY,curM,w),resumenSemanaAnterior(curY,curM,selWeek))
     +'<div class="small mut" style="margin-top:10px;line-height:1.5">'+tr("tap_platform")+'</div></div>'
     +'<div class="grid2">'+cards
-    +platCard(PLATS[3],wkTrans,"add-transfer")+'</div>'
+    +(platActiva("trans")?platCard(PLATS[3],wkTrans,"add-transfer"):"")+'</div>'
     +transfersExtrasHtml(mo,t,{list:wkTransList,data:wkTrans,
       title:tr("transfers_week",{n:selWeek+1,label:w.label})});
 }
@@ -4463,6 +4478,9 @@ function renderAjustes(){
     +'<p class="small mut" style="line-height:1.55;margin:10px 0 16px">'+tr("commission_note")+'</p>'
     +'<button class="btn" data-act="save-settings">'+tr("save_settings")+'</button></div>'
     +entryModeCard()
+    +'<h3 class="secttl">'+tr("plats_settings")+'</h3><div class="card reveal">'
+    +PLATS.map(function(pl){var nm=pl.id==="trans"?tr("transfers_name"):pl.name;return '<div class="switchrow"><span class="swlbl">'+tr("activate_plat",{name:nm})+'</span><button class="switch" role="switch" aria-checked="'+platActiva(pl.id)+'" aria-label="'+esc(tr("activate_plat",{name:nm}))+'" data-act="toggle-plat" data-p="'+pl.id+'"><i></i></button></div>';}).join("")
+    +'<p class="small mut" style="line-height:1.55;margin:10px 0 0">'+tr("plats_note")+'</p></div>'
     +'<h3 class="secttl">'+tr("cash_tips_section")+'</h3>'
     +'<div class="card reveal"><div class="field" style="margin:0"><label>'+tr("cash_question")+'</label>'
     +'<div class="seg" style="margin:0">'
@@ -5408,6 +5426,7 @@ document.addEventListener("click",function(e){
       combustible:document.getElementById("x-combustible")?num(val("x-combustible")):num((moEx.extras||{}).combustible)};
     save();closeSheet();renderAll();toast(tr("extras_saved"));
   }
+  else if(act==="toggle-plat"){if(!state.settings.plats)state.settings.plats={uber:true,bolt:true,cabify:true,trans:true};state.settings.plats[el.dataset.p]=!platActiva(el.dataset.p);save();renderAll();}
   else if(act==="toggle-jornada"){state.settings.jornadaKm=!state.settings.jornadaKm;save();renderAll();}
   else if(act==="toggle-combustible"){state.settings.combustible=!state.settings.combustible;save();renderAll();}
   else if(act==="jornada-km"){if(jornadaActiva())openJornada();}
