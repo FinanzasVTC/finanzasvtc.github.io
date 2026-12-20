@@ -1554,6 +1554,37 @@ img,svg,video{max-width:100%}
 .card{box-shadow:0 10px 28px rgba(0,0,0,.22)}
 .btn{border-radius:14px}
 @media(max-width:360px){.jbtn{max-width:96px;font-size:11.5px}.jcard .jbig{font-size:22px}.jring{width:36px;height:36px}}
+/* v1.5.5 Inicio: jornada sin solapes, dinero clave arriba, plataformas remolonas */
+.jtop{display:grid;grid-template-columns:40px minmax(0,1fr) 108px;align-items:center;gap:10px}
+.jring{width:40px;height:40px}
+.jmain{min-width:0;overflow:hidden}
+.jcard .jhead{flex-wrap:wrap;row-gap:4px;min-width:0}
+.jcard .jhead h3{white-space:nowrap}
+.jcard .jpill{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.jbtn{width:108px;max-width:108px;justify-self:end}
+.moneyduo{gap:10px}
+.moneyduo .card{position:relative;overflow:hidden;padding:15px 14px 14px;border-radius:20px}
+.moneyduo .card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,#2fe07c,rgba(47,224,124,0))}
+.moneyduo .totalcard{background:linear-gradient(145deg,rgba(47,224,124,.20),var(--panel) 62%);border-color:rgba(47,224,124,.38)}
+.moneyduo .liquidcard{background:linear-gradient(145deg,rgba(56,189,248,.14),var(--panel) 62%);border-color:rgba(56,189,248,.28)}
+.moneyduo .liquidcard::before{background:linear-gradient(90deg,#38bdf8,rgba(56,189,248,0))}
+.moneyduo .lbl{font-size:10.5px}
+.moneyduo .val{font-size:clamp(21px,6vw,27px);letter-spacing:-.02em}
+.homeplats{margin:2px 0 12px}
+.homeplats .secttl{margin:4px 2px 9px}
+.homeplats .grid2{margin-bottom:0}
+.homeplats .plat{min-height:158px;padding:15px 14px 14px;border-radius:24px;border-color:rgba(255,255,255,.22);box-shadow:0 16px 34px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.22)}
+.homeplats .plat::after{content:"";position:absolute;inset:-45% -20% auto;height:72%;background:radial-gradient(ellipse at center,rgba(255,255,255,.28),transparent 68%);transform:rotate(-8deg);pointer-events:none}
+.homeplats .plat:active{transform:scale(.975)}
+.homeplats .plat .plathead{height:46px;min-height:46px;position:relative;z-index:1}
+.homeplats .plat .orb{width:46px;height:46px}
+.homeplats .plat .platname{font-size:16px;font-weight:850}
+.homeplats .plat .pval{position:relative;z-index:1;margin-top:13px;font-size:clamp(22px,6.2vw,27px);font-weight:900;letter-spacing:-.025em}
+.homeplats .plat .pfact{margin-bottom:11px}
+.homeplats .plat .pdiv{display:none}
+.homeplats .plat .platrow{position:relative;z-index:1;margin-top:6px;padding:7px 9px;border-radius:11px;background:rgba(0,0,0,.20);border:1px solid rgba(255,255,255,.14);font-size:12.5px}
+@media(max-width:380px){.jtop{grid-template-columns:36px minmax(0,1fr) 98px;gap:8px}.jring{width:36px;height:36px}.jbtn{width:98px;max-width:98px;padding:8px 9px}.homeplats .plat{min-height:150px;padding:13px 11px}.homeplats .plat .orb{width:42px;height:42px}}
+@media(max-width:340px){.jtop{grid-template-columns:minmax(0,1fr) 96px}.jring{display:none}.jbtn{width:96px;max-width:96px}}
 </style>
 </head>
 <body class="splashing">
@@ -2418,7 +2449,7 @@ function checkShortKey(key){
    servidor); con el marcador, demanda usa la foto incrustada y
    clave/prueba avisan sin conexión. */
 var SERVER_API="https://finanzas-vtc-claves.antonio1799lopez.workers.dev";
-var APP_VERSION="1.5.4";
+var APP_VERSION="1.5.5";
 function serverReady(){return SERVER_API.indexOf("TU-SUBDOMINIO")<0;}
 function sha256Hex(txt){
   if(!window.crypto||!crypto.subtle)return Promise.resolve(txt);
@@ -3920,8 +3951,8 @@ function renderInicio(){
     +'</div>'
     +((platActiva("trans")&&(s.sinEfectivo||t.propTrans>0||t.propTransIndiv>0))?'<div style="height:14px"></div>'+propTransCard(t):"");
   /* Inicio sin ruido: el estado del plan vive en Más/Ajustes y la
-     oleada en Demanda; aquí manda la facturación, el ritmo del
-     objetivo en cuadrados y el botón de dónde ponerse. */
+     oleada y «dónde me pongo» en Demanda; aquí manda la facturación,
+     total/líquido visibles y plataformas sin desplegable. */
   document.getElementById("view-inicio").innerHTML=
     jornadaCard()
     +updateBannerHtml()
@@ -3937,16 +3968,15 @@ function renderInicio(){
     +(t.fact>0?'<div class="split">'+split+'</div><div class="splitlbl">'+lbl+'</div>':'')
     +ritmoHtml(t)
     +'</div>'
-    +whereNowButton()
-    +'<div class="duo">'
-    +'<div class="card reveal"><div class="lbl">'+tr("liquid")+'</div>'
-    +'<div class="val '+(t.liquido>=0?"pos":"neg")+'">'+fmt(t.liquido)+'</div>'
-    +'<div class="sub">'+tr("liquid_sub")+'</div></div>'
-    +'<div class="card reveal"><div class="lbl">'+tr("month_total")+'</div>'
+    +'<div class="duo moneyduo">'
+    +'<div class="card totalcard reveal"><div class="lbl">'+tr("month_total")+'</div>'
     +'<div class="val '+(t.totalMes>=0?"pos":"neg")+'">'+fmt(t.totalMes)+'</div>'
     +'<div class="sub">'+tr("salary_plus",{salary:fmt(t.sueldo),commission:fmt(t.comTotal)})+'</div></div>'
+    +'<div class="card liquidcard reveal"><div class="lbl">'+tr("liquid")+'</div>'
+    +'<div class="val '+(t.liquido>=0?"pos":"neg")+'">'+fmt(t.liquido)+'</div>'
+    +'<div class="sub">'+tr("liquid_sub")+'</div></div>'
     +'</div>'
-    +fold(tr("plat_section"),fmt(t.fact),'<div class="grid2">'+cards+'</div>')
+    +'<div class="homeplats reveal"><div class="secttl">'+tr("plat_section")+'</div><div class="grid2">'+cards+'</div></div>'
     +fold(tr("how_commission"),'<span class="'+(t.comTotal>=0?"pos":"neg")+'">'+fmt(t.comTotal)+'</span>',comision);
 }
 function entryModeCard(){
@@ -4172,6 +4202,45 @@ function evtTag(e){
 }
 var _evtFetchAt=0;
 
+function jornadaStatsHtml(){
+  var byWeek={},byMonth={},byYear={},days={},totalH=0,has=false;
+  Object.keys(state.jornadas||{}).sort().forEach(function(fecha){
+    var a=fecha.split("-");if(a.length!==3)return;
+    var y=+a[0],m=+a[1]-1,day=+a[2],d=new Date(y,m,day);
+    var mon=new Date(y,m,day-((d.getDay()+6)%7));
+    var wk=iso(mon.getFullYear(),mon.getMonth(),mon.getDate());
+    var mk=y+"-"+String(m+1).padStart(2,"0"),yk=String(y);
+    jornadaList(fecha).forEach(function(j){
+      var h=j.horaInicio?jornadaHoras(j):0;if(!(h>0))return;has=true;totalH+=h;days[fecha]=1;
+      byWeek[wk]=(byWeek[wk]||0)+h;byMonth[mk]=(byMonth[mk]||0)+h;byYear[yk]=(byYear[yk]||0)+h;
+    });
+  });
+  if(!jornadaActiva()&&!has)return "";
+  function best(obj,label){var r={v:0,l:"—"};Object.keys(obj).forEach(function(k){if(obj[k]>r.v)r={v:obj[k],l:label(k)};});return r;}
+  function mean(obj){var ks=Object.keys(obj);return ks.length?ks.reduce(function(s,k){return s+obj[k];},0)/ks.length:0;}
+  var bw=best(byWeek,function(k){var a=k.split("-");return (+a[2])+" "+MESES_C[+a[1]-1]+" "+a[0];});
+  var bm=best(byMonth,function(k){var a=k.split("-");return MESES[+a[1]-1]+" "+a[0];});
+  var by=best(byYear,function(k){return k;});
+  var kmYear=0,kmJornadaYear=0;
+  for(var mm=0;mm<12;mm++){kmYear+=totals(curY,mm).km;kmJornadaYear+=jornadaKmMes(curY,mm);}
+  function tile(lbl,val,sub){return '<div class="stat"><div class="lbl">'+lbl+'</div><div class="val pos" style="white-space:nowrap">'+val+'</div><div class="sub">'+esc(sub)+'</div></div>';}
+  function row(lbl,h){return '<div class="rowline"><span>'+lbl+'</span><span class="v pos" style="white-space:nowrap">'+(h>0?fmtHoras(h):"—")+'</span></div>';}
+  var nDays=Object.keys(days).length;
+  return '<div class="card reveal" style="margin-top:12px"><div class="small mut" style="font-weight:800;margin-bottom:10px">⏱ '+tr("jornada_title")+' · horas y km</div>'
+    +'<div class="statgrid">'
+    +tile("Récord semana",bw.v>0?fmtHoras(bw.v):"—",bw.l)
+    +tile("Récord mes",bm.v>0?fmtHoras(bm.v):"—",bm.l)
+    +tile("Récord año",by.v>0?fmtHoras(by.v):"—",by.l)
+    +tile("Km totales "+curY,fmt0(kmYear)+" km","Jornada: "+fmt0(kmJornadaYear)+" km")
+    +'</div>'
+    +row("Media horas / semana",mean(byWeek))
+    +row("Media horas / mes",mean(byMonth))
+    +row("Media horas / año",mean(byYear))
+    +row("Media horas / día trabajado",nDays?totalH/nDays:0)
+    +(has?'':'<div class="small mut">Registra tu jornada para ver récords y medias.</div>')
+    +'</div>';
+}
+
 function recordsHtml(t,d){
   var bestDay={v:0,l:"—"},bestWeek={v:0,l:"—"},bestMonth={v:0,l:"—"},years={};
   Object.keys(state.months).forEach(function(k){
@@ -4245,7 +4314,7 @@ function renderRendimiento(){
       :tr("billed_cash_detail",{cash:fmt(t.efec),tips:fmt(t.prop)}))+'</div></div>'
     +(combustibleActivo()?'<div class="stat reveal"><div class="lbl">'+tr("fuel")+'</div><div class="val">'+fmt(t.combustible)+'</div>'
     +'<div class="sub">'+(t.km>0&&t.combustible>0?tr("fuel_cost",{cost:fmtNum(t.combustible/t.km,3)}):tr("fuel_note"))+'</div></div>':'')
-    +'</div>'+proyeccionHtml(t,d)+recordsHtml(t,d);
+    +'</div>'+proyeccionHtml(t,d)+recordsHtml(t,d)+jornadaStatsHtml();
 }
 
 var calMode="eventos",calSelDay=0;
