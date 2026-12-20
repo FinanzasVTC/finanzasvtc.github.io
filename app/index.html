@@ -1532,6 +1532,28 @@ img,svg,video{max-width:100%}
  .tab{font-size:8.8px}.tab svg{width:18px;height:18px}
  .card{padding:11px}.plat{padding:10px 9px}
 }
+
+/* v1.5.4 jornada compacta premium + pulido */
+.jcard{padding:12px 14px;background:linear-gradient(135deg,rgba(47,224,124,.10),var(--panel) 55%);border-color:rgba(47,224,124,.22)}
+.jtop{display:flex;align-items:center;gap:12px}
+.jring{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:19px;color:#2fe07c;background:radial-gradient(circle at 32% 28%,rgba(47,224,124,.35),rgba(47,224,124,.08) 70%);border:1px solid rgba(47,224,124,.35)}
+.jmain{flex:1;min-width:0}
+.jcard .jhead{justify-content:flex-start;gap:8px}
+.jcard .jhead h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.jcard .jpill{padding:2px 8px;font-size:10.5px}
+.jcard .jbig{font-size:25px;margin:2px 0 0}
+.jcard .jsub{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jbtn{flex:none;max-width:112px;min-height:42px;padding:8px 13px;border-radius:999px;font-size:12.5px;font-weight:800;line-height:1.2;background:linear-gradient(135deg,#2fe07c,#12a85c);color:#04150a;border:0;box-shadow:0 8px 20px rgba(47,224,124,.28)}
+.jbtn:active{transform:scale(.96)}
+.jcard .jstats{margin:11px 0 0;padding-top:10px;border-top:1px solid var(--line);gap:0}
+.jcard .jstat{background:none;border:0;border-radius:0;padding:0 4px}
+.jcard .jstat+.jstat{border-left:1px solid var(--line)}
+.jcard .jstat b{font-size:13px}
+.jcard .jstat span{font-size:9.5px}
+.jcard .jhist{margin-top:8px}
+.card{box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.btn{border-radius:14px}
+@media(max-width:360px){.jbtn{max-width:96px;font-size:11.5px}.jcard .jbig{font-size:22px}.jring{width:36px;height:36px}}
 </style>
 </head>
 <body class="splashing">
@@ -2396,7 +2418,7 @@ function checkShortKey(key){
    servidor); con el marcador, demanda usa la foto incrustada y
    clave/prueba avisan sin conexión. */
 var SERVER_API="https://finanzas-vtc-claves.antonio1799lopez.workers.dev";
-var APP_VERSION="1.5.3";
+var APP_VERSION="1.5.4";
 function serverReady(){return SERVER_API.indexOf("TU-SUBDOMINIO")<0;}
 function sha256Hex(txt){
   if(!window.crypto||!crypto.subtle)return Promise.resolve(txt);
@@ -3601,8 +3623,8 @@ function jrow(j,i,fecha){return '<div class="jrow"><div class="jt"><b>'+fmt0(j.i
 +'<button class="jicon del" aria-label="'+tr("jornada_delete")+'" data-act="jornada-delete" data-i="'+i+'" data-fecha="'+fecha+'">🗑</button></div>';}
 var rows=((ab&&ab.fecha!==hoy)?jrow(ab.j,ab.i,ab.fecha):"")+list.map(function(j,i){return jrow(j,i,hoy);}).join("");
 var hist=rows?'<details class="jhist"><summary>'+tr("jornada_history")+' ▾</summary>'+rows+'</details>':"";
-return '<div class="card reveal"><div class="jhead"><h3>'+tr("jornada_title")+'</h3>'+pill+'</div>'+big+sub+stats
-+'<button class="btn" data-act="jornada-km" style="width:100%">'+(ab?tr("jornada_end_btn"):list.length?tr("jornada_new_btn"):tr("jornada_start_btn"))+'</button>'+hist+'</div>';}
+return '<div class="card jcard reveal"><div class="jtop"><div class="jring" aria-hidden="true">◷</div><div class="jmain"><div class="jhead"><h3>'+tr("jornada_title")+'</h3>'+pill+'</div>'+big+sub+'</div>'
++'<button class="jbtn" data-act="jornada-km">'+(ab?tr("jornada_end_btn"):list.length?tr("jornada_new_btn"):tr("jornada_start_btn"))+'</button></div>'+stats+hist+'</div>';}
 var jornadaEdit=null;
 function deleteJornada(fecha,i){if(!jornadaActiva())return;var list=jornadaList(fecha).slice();if(!list[i])return;if(!confirm(tr("jornada_confirm_delete")))return;list.splice(i,1);state.jornadas=state.jornadas||{};if(list.length)state.jornadas[fecha]=list;else delete state.jornadas[fecha];jornadaEdit=null;save();closeSheet();renderAll();toast(tr("jornada_deleted"));}
 function openJornada(idx,fechaOpt){if(!jornadaActiva())return;var hoy=iso(now.getFullYear(),now.getMonth(),now.getDate());var ab=(idx==null&&!fechaOpt)?jornadaAbierta():null;var fecha=fechaOpt||(ab?ab.fecha:hoy);var list=jornadaList(fecha);var j=(idx!=null&&list[idx])?list[idx]:(ab?ab.j:{});jornadaEdit={fecha:fecha,i:(idx!=null?idx:(ab?ab.i:-1))};openSheet('<h3>'+tr("jornada_title")+' · km</h3>'+'<div class="field"><label>'+tr("jornada_start_day")+'</label><input id="j-fecha" type="date" value="'+fecha+'"></div>'+'<div class="field"><label>'+tr("jornada_km_start")+'</label><input id="j-inicio" type="number" inputmode="numeric" value="'+(j.inicio||"")+'"></div>'+'<div class="field"><label>'+tr("jornada_time_start")+'</label><input id="j-hora-inicio" type="datetime-local" value="'+dtLocal(j.horaInicio||Date.now())+'"></div>'+'<div class="field"><label>'+tr("jornada_km_end")+'</label><input id="j-fin" type="number" inputmode="numeric" value="'+(j.fin||"")+'"></div>'+'<div class="field"><label>'+tr("jornada_time_end")+'</label><input id="j-hora-fin" type="datetime-local" value="'+(j.horaFin?dtLocal(j.horaFin):(j.inicio&&!j.fin?dtLocal(Date.now()):""))+'"></div>'+'<p class="small mut">'+tr("jornada_sheet_note")+'</p>'+'<button class="btn" data-act="save-jornada">'+tr("save")+'</button>'+(jornadaWhatsApp()?'<button class="btn ghostb" data-act="save-jornada-wa" style="margin-top:8px">'+tr("jornada_save_wa")+'</button>':"")+'<button class="btn ghostb" data-act="close-sheet" style="margin-top:8px">'+tr("cancel")+'</button>'+(jornadaEdit.i>=0?'<button class="btn ghostb" data-act="delete-jornada" style="margin-top:8px;color:#f87171">'+tr("jornada_delete_btn")+'</button>':"")); }
