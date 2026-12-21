@@ -2571,7 +2571,7 @@ function checkShortKey(key){
    servidor); con el marcador, demanda usa la foto incrustada y
    clave/prueba avisan sin conexión. */
 var SERVER_API="https://finanzas-vtc-claves.antonio1799lopez.workers.dev";
-var APP_VERSION="1.6.1";
+var APP_VERSION="1.6.2";
 function serverReady(){return SERVER_API.indexOf("TU-SUBDOMINIO")<0;}
 function sha256Hex(txt){
   if(!window.crypto||!crypto.subtle)return Promise.resolve(txt);
@@ -3536,7 +3536,7 @@ function openDondePonerse(nowMs){
     +'<button class="btn" data-act="goto-demanda">'
     +tr("where_view_demand")+'</button></div>');
 }
-function bandLevel(kind,count){count=num(count);if(kind==="trains")return count>=7?"muy_alta":count>=5?"alta":count>=3?"media":"baja";return count>=10?"muy_alta":count>=6?"alta":count>=3?"media":"baja";}
+function bandLevel(kind,count){count=num(count);if(kind==="trains")return count>=7?"muy_alta":count>=5?"alta":count>=3?"media":"baja";return count>=12?"muy_alta":count>=8?"alta":count>=5?"media":"baja";}
 function demandPlaceCard(title,subtitle,unit,unitOne,place,icon,url,btnKey,kind){
   var bands=place.bands||[];
   var maxCount=Math.max.apply(null,[1].concat(bands.map(function(b){return b.count;})));
@@ -3667,7 +3667,7 @@ function waveAlertCheck(){
   var nowD=new Date(),mins=nowD.getHours()*60+nowD.getMinutes();
   var band=snap.airport.bands.filter(function(b){
     var p=String(b.start||"").split(":"),st=(+p[0])*60+(+p[1]||0);
-    return num(b.count)>=10&&st>=mins-30&&st<=mins+90;
+    return num(b.count)>=12&&st>=mins-30&&st<=mins+90;
   })[0];
   if(!band)return;
   var z=curZone(),key="fvtc-wave-"+(z?z.id:"")+"-"+iso(nowD.getFullYear(),nowD.getMonth(),nowD.getDate())+"-"+band.start;
